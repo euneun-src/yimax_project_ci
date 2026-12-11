@@ -8,7 +8,7 @@ project_name = "ai-cp2-03-eks-auto"
 # OIDC 관련
 github_owner_id         = "354034995"        # 보안유지
 github_ci_repository_id = "1492044578"       # 보안유지
-github_owner            = "euneun-src"      # 깃 소유주
+github_owner            = "euneun-src"       # 깃 소유주
 github_ci_repository    = "yimax_project_ci" # 저장소명
 github_ci_branch        = "main"             # 대상 브런치
 # 발급한 값을 상태 관리 1회 발급이후 발급 요청하면 오류가남(공급자)
