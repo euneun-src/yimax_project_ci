@@ -427,7 +427,7 @@ http://<address 파트 값> 접속
 
 ```
 
-<<< devops_tf_k8s_ci >>>
+<<< yimax_project_ci >>>
 
 # 목표
 - CI 구성
@@ -608,7 +608,7 @@ Press Enter to open https://github.com/login/device in your browser... < 엔터
 브라우저 가동  -> A218-9B14 복사해서 입력 -> 엔터(동의) -> 이메일 인증코드 -> 이메일 복사 -> 입력
 
 # 최종조회
-gh api repos/본인깃이름/devops_tf_k8s_ci --jq "{owner_id: .owner.id, repository_id: .id, created_at: .created_at}"
+gh api repos/본인깃이름/yimax_project_ci --jq "{owner_id: .owner.id, repository_id: .id, created_at: .created_at}"
 ```
 
 
@@ -638,8 +638,8 @@ chmod +x ./project.sh
 
 # ci/CD 동작 FLOW
 - ci
-   - devops_tf_k8s_ci의 apps의 web/was 수정/추가개발 진행
-   - devops_tf_k8s_ci에서 push/pr
+   - yimax_project_ci의 apps의 web/was 수정/추가개발 진행
+   - yimax_project_ci에서 push/pr
    - github action 작동
       - ci 서버에서 일련의 잡 처리
          - 단위테스트, 검사 일반적인 작업
@@ -647,7 +647,7 @@ chmod +x ./project.sh
          - oidc 인증 발급 -> ecr 로그인
          - ecr에 새로 만든 이미지 push
          - ecr에 업로드가 완료됬는지 체크
-         - devops_tf_k8s_cd 원격 저장소(github)의 특정파일(kustomization.yaml) 정보 수정(업데이트)
+         - yimax_project_cd 원격 저장소(github)의 특정파일(kustomization.yaml) 정보 수정(업데이트)
          - 완료
 
 - cd
@@ -674,7 +674,7 @@ chmod +x ./project.sh
 # 최종 연동 절차
 1. 인프라 구성, 이미지 배포. rds 비번 처리, 쿠버네티스 구성
    ```
-      # devops_tf_k8s_ci에서 아래 명령어 진행
+      # yimax_project_ci에서 아래 명령어 진행
       project.bat deploy
    ```
 2. OIDC 발급 여부 체크
@@ -699,19 +699,19 @@ chmod +x ./project.sh
    - ci 정보 세팅
       ```
       # setup-ci.bat [OWNER/REPO] [--auto-approve]
-      setup-ci.bat edu2ucoc/devops_tf_k8s_ci --auto-approve
+      setup-ci.bat edu2ucoc/yimax_project_ci --auto-approve
 
-      ./setup-ci.sh edu2ucoc/devops_tf_k8s_ci --auto-approve
+      ./setup-ci.sh edu2ucoc/yimax_project_ci --auto-approve
       ```
 3. ci.yml에 등장하는 CD쪽 엑세스 관련 정보 세팅
    - vars.CD_REPOSITORY
-      - https://github.com/edu2ucoc/devops_tf_k8s_ci/settings/variables/actions
+      - https://github.com/edu2ucoc/yimax_project_ci/settings/variables/actions
          - variables > `New Re..` 클릭
          - 입력
             ```
             CD_REPOSITORY
             ---
-            edu2ucoc/devops_tf_k8s_cd
+            edu2ucoc/yimax_project_cd
             ```
          - `add variable`
 
@@ -728,7 +728,7 @@ chmod +x ./project.sh
          ```
          - 제목, 설명, repo 지정, 만료시간
          - 퍼미션 : contents (read and write), metadata (read-only)
-      - https://github.com/edu2ucoc/devops_tf_k8s_ci/settings/variables/actions      
+      - https://github.com/edu2ucoc/yimax_project_ci/settings/variables/actions      
       - Secrets > `New repo...`
       - 입력
             ```
@@ -738,7 +738,7 @@ chmod +x ./project.sh
             ```
       - `add secret` 클릭
 
-4. devops_tf_k8s_cd에서 gitaction 구성 (.github/workflows/validate.yml)
+4. yimax_project_cd에서 gitaction 구성 (.github/workflows/validate.yml)
 
 5. ci push 완료후
    - 확인
@@ -778,13 +778,13 @@ chmod +x ./project.sh
       현재 접속한 페이지 화면 => Mode v1 => 최신 이미지가 pod로 교체 되지 않았다!! => Argo Cd 설치 => 배포 완성 (GitOps)
    ```
 
-7. devops_tf_k8s_cd에서 ArgoCD 설치
+7. yimax_project_cd에서 ArgoCD 설치
    - 설치 -> 클러스터에 ns 생성하고 -> argo cd 관련 pod 생성 배포
    ```
      #cmd
-     scripts\bootstrap-cd.bat edu2ucoc/devops_tf_k8s_cd
+     scripts\bootstrap-cd.bat edu2ucoc/yimax_project_cd
      #맥
-     ./scripts/bootstrap-cd.sh edu2ucoc/devops_tf_k8s_cd
+     ./scripts/bootstrap-cd.sh edu2ucoc/yimax_project_cd
    ```
    - pod 확인
    ```
@@ -799,7 +799,7 @@ chmod +x ./project.sh
       argocd-repo-server-5fcf7766cd-tkjkx                1/1     Running   0          6m44s
       argocd-server-978b68fb7-p5pfh                      1/1     Running   0          6m43s
    ```
-   - argocd 대시보드 구동 > devops_tf_k8s_cd에 접근할수 있는 저장소 owner의 토큰 등록
+   - argocd 대시보드 구동 > yimax_project_cd에 접근할수 있는 저장소 owner의 토큰 등록
       - 대시보드 구동
       ```
          # 윈
@@ -827,13 +827,13 @@ chmod +x ./project.sh
                   Name    pat
                   Type        git
                   Project     ai-cp2-15
-                  Repository URL https://github.com/edu2ucoc/devops_tf_k8s_cd.git
+                  Repository URL https://github.com/edu2ucoc/yimax_project_cd.git
                   Username    edu2ucoc
                   Password    새로 발급받은 github_pat_... 전체 문자열
                ```
    - ci의 index.html 수정 푸시 > 잠시후 사이트 새로고침
    
-<<< devops_tf_k8s_cd >>>
+<<< yimax_project_cd >>>
 # 목표
 - CD 구성
     - WEB/WAS 어플리케이션을 ArgoCD로 배포
