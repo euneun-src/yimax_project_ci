@@ -20,7 +20,7 @@
     </div>
   </div>
   <div class="chart">
-  <button class="chart-arrow prev" aria-label="이전 영화">‹</button>
+  <button class="chart-arrow prev" aria-label="이전 영화"></button>
   <div class="lineup">
     {% for movie in chart.movies %}
     {% set show_id = show_ids.get(movie.movie_id) %}
@@ -41,7 +41,7 @@
     </article>
     {% endfor %}
   </div>
-  <button class="chart-arrow next" aria-label="다음 영화">›</button>
+  <button class="chart-arrow next" aria-label="다음 영화"></button>
   </div>
   <p class="chart-source">
     {% if chart.collected_at %}
