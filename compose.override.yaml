@@ -1,0 +1,12 @@
+# 로컬 수정 시
+# 템플릿 및 css 저장 후 새로고침만해도 반영되는 로컬 개발설정 파일
+# Compose loads this file automatically
+
+services:
+  web:
+    volumes:
+      - ./apps/web/static:/usr/share/nginx/html/static:ro
+  was-service:
+    command: ["flask", "--app", "app", "--debug", "run", "--host", "0.0.0.0", "--port", "8000", "--no-debugger"]
+    volumes:
+      - ./apps/was/templates:/app/templates:ro
