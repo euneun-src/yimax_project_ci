@@ -15,7 +15,8 @@
       </div>
       <div class="film-body">
         <h2>{{ movie.title }}</h2>
-        <p>예매율 {{ movie.rate }}%{% if movie.release_date %} · {{ movie.release_date | replace('-', '.') }} 개봉{% endif %}</p>
+        <p>{{ movie.rating or '관람등급 미표시' }} · 예매율 {{ movie.rate }}%</p>
+        <p>누적 관객수 {{ (movie.audience ~ ' 명') if movie.audience else '—' }}</p>
         {% if show_id %}<a class="btn" href="{{ url_for('show', sid=show_id) }}">예매하기 ↗</a>
         {% else %}<span class="chart-no-show">예매 가능 회차 없음</span>{% endif %}
       </div>
@@ -24,7 +25,13 @@
   </div>
   <button class="chart-arrow next" aria-label="다음 영화">›</button>
   </div>
-  <p class="chart-source"><a href="https://cgv.co.kr/">CGV 무비차트</a> · {{ chart.as_of }}</p>
+  <p class="chart-source">
+    {% if chart.collected_at %}
+    마지막 데이터 수집 성공 시각(KST) · <time datetime="{{ chart.collected_at }}">{{ chart.collected_at[:16] | replace('T', ' ') }}</time>
+    {% else %}
+    데이터 기준일 <time datetime="{{ chart.as_of }}">{{ chart.as_of }}</time>
+    {% endif %}
+  </p>
 </section>
 {% include "events.html" %}
 
