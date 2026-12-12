@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block body %}
+<section class="booking">
+  <div class="booking-cover compact">
+    <div class="booking-top"><a href="{{ url_for('show', sid=show.id) }}" aria-label="회차 선택으로 돌아가기">‹</a><h1>관람 인원 및 좌석</h1><a href="/" aria-label="예매 닫기">×</a></div>
+    <h2>{{show.title}}</h2>
+    <p>용산아이파크몰 IMAX · {{show.starts_at.strftime('%m.%d %H:%M')}}</p>
+  </div>
+  <div class="booking-body">
+    <div class="people"><b>일반</b><span>1명</span></div>
+    {% if error %}<p role="alert">{{error}}</p>{% endif %}
+    <div class="preview"><div class="screen">SCREEN</div><div class="mini" aria-hidden="true">{% for s in seats %}<i class="{{'sold' if s.booked}}"></i>{% endfor %}</div><button class="btn" id="expand">좌석도 확대</button></div>
+  </div>
+</section>
+<dialog id="map" aria-labelledby="map-title" {% if error %}data-reopen{% endif %}>
+  <form method="post" action="{{ url_for('reserve', sid=show.id) }}">
+    <div class="heading"><h2 id="map-title">용산아이파크몰 IMAX</h2><button type="button" id="close" aria-label="좌석도 닫기">×</button></div>
+    {% if error %}<p role="alert">{{error}}</p>{% endif %}
+    <div id="seat-step" class="seat-step">
+      <div class="screen">SCREEN</div>
+      <div class="grid">{% for s in seats %}<label class="seat"><input type="radio" name="seat" value="{{s.id}}" {{'disabled' if s.booked}} required><span>{{s.label}}</span></label>{% endfor %}</div>
+      <p class="legend">□ 선택 가능　 ■ 선택됨　 ▧ 예매 완료</p>
+    </div>
+    <div id="review-step" hidden>
+      <h2>예매 정보 확인</h2>
+      <dl><dt>영화</dt><dd>{{ show.title }}</dd><dt>상영 시간</dt><dd>{{show.starts_at.strftime('%Y.%m.%d %H:%M')}}</dd><dt>인원</dt><dd>일반 1명</dd><dt>좌석</dt><dd id="review-seat"></dd></dl>
+      <button type="button" id="edit-seat">좌석 다시 선택</button>
+    </div>
+    <div class="booking-actions"><span id="seat-summary" aria-live="polite">일반 1명 · 좌석 미선택</span>
+      <button class="btn" type="button" disabled id="next-seat">선택 완료</button>
+      <button class="btn" type="submit" hidden id="confirm">예매 확정</button>
+    </div>
+    <input type="hidden" name="token" value="{{token}}">
+  </form>
+</dialog>
+<script src="/static/seats.js"></script>
+{% endblock %}

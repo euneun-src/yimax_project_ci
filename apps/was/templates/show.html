@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block body %}
+<section class="booking">
+  <div class="booking-cover">
+    <div class="booking-top"><h1>영화별 예매</h1><a href="/" aria-label="예매 닫기">×</a></div>
+    <div class="formats"><span>전체</span><b>IMAX</b></div>
+    <div class="booking-poster"></div>
+    <h2>{{ show.title }}</h2>
+  </div>
+  <div class="booking-body">
+    <h2>{{ show.starts_at.strftime('%Y년 %m월') }}</h2>
+    <div class="calendar" aria-label="상영 날짜">
+      {% for day in range(show.starts_at.day - 3, show.starts_at.day + 4) %}
+      <button type="button" {{ 'aria-pressed=true' if day == show.starts_at.day else 'disabled' }}>{{ day }}</button>
+      {% endfor %}
+    </div>
+    <h2>용산아이파크몰</h2>
+    <p>IMAX</p>
+    <div class="times">
+      <button disabled>12:00</button><button disabled>15:40</button>
+      <a class="show-slot" href="{{ url_for('seats', sid=show.id) }}"><strong>{{ show.starts_at.strftime('%H:%M') }}</strong><span>좌석 선택</span></a>
+    </div>
+  </div>
+</section>
+{% endblock %}

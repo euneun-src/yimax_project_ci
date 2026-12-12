@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block body %}
+<section id="movies" class="program">
+  <div class="program-title"><h1>영화</h1><div class="filters" aria-label="영화 필터"><button aria-pressed="true" data-filter="all">무비차트</button><button aria-pressed="false" data-filter="open">현재상영작</button><button aria-pressed="false" data-filter="soon">상영예정</button></div></div>
+  <div class="chart">
+  <button class="chart-arrow prev" aria-label="이전 영화">‹</button>
+  <div class="lineup">
+    {% for m in movies %}
+    <article class="film" data-status="{{ 'open' if m.id == 1 else 'soon' }}">
+      <div class="art art-{{m.id}}" aria-hidden="true">
+        <div class="film-type">{{ 'IMAX' if m.id == 1 else 'COMING SOON' }}</div>
+        <div class="wordmark">{{ 'DUNE' if m.id == 1 else 'DOOMSDAY' }}{% if m.id == 1 %}<em>PART THREE</em>{% endif %}</div>
+        <b class="film-rank">{{ loop.index }}</b>
+      </div>
+      <div class="film-body"><div><h2>{{m.title}}</h2><p>{{ '용산아이파크몰 · IMAX' if m.id == 1 else '상영 일정 준비 중' }}</p></div>
+        {% if m.id == 1 %}<a class="btn" href="/shows/1">예매하기 ↗</a>{% else %}<button disabled>예매 준비 중</button>{% endif %}
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  <button class="chart-arrow next" aria-label="다음 영화">›</button>
+  </div>
+</section>
+{% include "events.html" %}
+
+<script src="/static/program.js"></script>
+{% endblock %}

@@ -1,87 +1,147 @@
-# 1. 모듈 가져오기
 import os
-import socket
-from contextlib import closing
+import secrets
+from functools import wraps
+
 import pymysql
-from fastapi import FastAPI, HTTPException
+from flask import Flask, abort, g, redirect, render_template, request, session, url_for
+from werkzeug.security import check_password_hash
 
-# 2. FastAPI 객체 생성
-app = FastAPI(title="EKS Auto Mode WAS", version="1.0.0-auto")
+app = Flask(__name__, static_folder=None)
+app.secret_key = os.getenv("SECRET_KEY")
+app.config["SHOW_DEMO_CREDENTIALS"] = os.getenv("SHOW_DEMO_CREDENTIALS") == "1"
 
-# 3. 일반 커스텀 함수
-def required_env(name: str) -> str:
-    value = os.getenv(name)
-    if not value:
-        raise RuntimeError(f"Missing required environment variable: {name}")
-    return value
 
-def db_connection():
-    # DB_HOST, DB_PORT, ... 등은 인프라 구성후 출력값을 획득 -> 스크립트전달 -> 이미지 구성시 주입
-    return pymysql.connect(
-        host=required_env("DB_HOST"),
-        port=int(os.getenv("DB_PORT", "3306")),
-        user=required_env("DB_USER"),
-        password=required_env("DB_PASSWORD"),
-        database=required_env("DB_NAME"),
-        connect_timeout=5,
-        read_timeout=5,
-        write_timeout=5,
-        autocommit=True,
-        cursorclass=pymysql.cursors.DictCursor,
-    )
+def db():
+    if "db" not in g:
+        g.db = pymysql.connect(host=os.environ["DB_HOST"], port=int(os.getenv("DB_PORT", "3306")), user=os.environ["DB_USER"],
+                               password=os.environ["DB_PASSWORD"], database=os.environ["DB_NAME"],
+                               charset="utf8mb4", cursorclass=pymysql.cursors.DictCursor, autocommit=True)
+    return g.db
 
-# 4. 라우팅 함수
-# was pod의 생존여부/정상가동여부 체킹용도 -> 응답코드 200임
-# pod의 응답이 여러차례, 특정 시간동안 (<-정책) 없으면 pod 교체함
-@app.get("/health")
-def health() -> dict[str, str]:
-    return {"status": "ok"}
 
-# web -> was : 정상연동 확인, 로드밸런스가 작동중인지 확인 (요청 여러번 수행)
-@app.get("/api/info")
-def info() -> dict[str, str]:
-    return {
-        "message": "WEB Pod에서 WAS Service로 정상 연결되었습니다.",
-        # Was Service에 의해 a존 or c존의 특정 pod에서 응답 -> 호스트네임이 유동적임
-        "was_pod": socket.gethostname(), 
-        "version": "v1-eks-auto",
-    }
+@app.teardown_appcontext
+def close_db(error):
+    if "db" in g:
+        g.db.close()
 
-# web -> was -> rds
-@app.get("/api/db")
-def db_test() -> dict:
-    # 예외처리 사용 => I/O
+
+def rows(sql, args=()):
+    with db().cursor() as cursor:
+        cursor.execute(sql, args)
+        return cursor.fetchall()
+
+
+def login_required(view):
+    @wraps(view)
+    def wrapped(*args, **kwargs):
+        if "uid" not in session:
+            return redirect(url_for("login"))
+        return view(*args, **kwargs)
+    return wrapped
+
+
+@app.before_request
+def csrf():
+    if request.method == "POST" and (not session.get("token") or request.form.get("token") != session["token"]):
+        abort(400)
+
+
+@app.context_processor
+def context():
+    if not app.secret_key:
+        return {"token": None}
+    if "token" not in session:
+        session["token"] = secrets.token_urlsafe(24)
+    return {"token": session["token"]}
+
+
+@app.get("/")
+def home():
+    return render_template("home.html", movies=rows("SELECT * FROM movies ORDER BY id"))
+
+
+@app.route("/login", methods=["GET", "POST"])
+def login():
+    if not app.secret_key:
+        abort(503, description="Session configuration is missing.")
+    if request.method == "POST":
+        users = rows("SELECT * FROM users WHERE username=%s", (request.form.get("username"),))
+        if users and check_password_hash(users[0]["password_hash"], request.form.get("password", "")):
+            session.clear()
+            session.update(uid=users[0]["id"], username=users[0]["username"])
+            return redirect(url_for("mypage"))
+        return render_template("login.html", error="아이디와 비밀번호를 확인해 주세요."), 401
+    return render_template("login.html")
+
+
+@app.post("/logout")
+def logout():
+    session.clear()
+    return redirect(url_for("home"))
+
+
+@app.get("/me")
+@login_required
+def mypage():
+    tickets = rows("SELECT r.id,m.title,s.label FROM reservations r JOIN seats s ON s.id=r.seat_id JOIN shows sh ON sh.id=r.show_id JOIN movies m ON m.id=sh.movie_id WHERE r.user_id=%s ORDER BY r.id DESC", (session["uid"],))
+    return render_template("me.html", tickets=tickets)
+
+
+def show_info(sid):
+    result = rows("SELECT sh.*,m.title FROM shows sh JOIN movies m ON m.id=sh.movie_id WHERE sh.id=%s", (sid,))
+    return result[0] if result else abort(404)
+
+
+@app.get("/shows/<int:sid>")
+@login_required
+def show(sid):
+    return render_template("show.html", show=show_info(sid))
+
+
+def seat_page(sid, error=None):
+    seats = rows("SELECT s.*, r.id AS booked FROM seats s LEFT JOIN reservations r ON r.seat_id=s.id AND r.show_id=%s ORDER BY s.id", (sid,))
+    return render_template("seats.html", show=show_info(sid), seats=seats, error=error)
+
+
+@app.get("/shows/<int:sid>/seats")
+@login_required
+def seats(sid):
+    return seat_page(sid)
+
+
+@app.post("/shows/<int:sid>/reservations")
+@login_required
+def reserve(sid):
+    show_info(sid)
+    seat = request.form.get("seat", type=int)
+    if not seat or not rows("SELECT id FROM seats WHERE id=%s", (seat,)):
+        abort(400)
     try:
-        # I/O => 반드시 사용후 close() 해야함 => 자동처리 => with문
-        with closing(db_connection()) as connection:
-            # 커서 오픈
-            with connection.cursor() as cursor:
-                # 요청 기록을 저장하는 테이블 생성
-                cursor.execute(
-                    """
-                    CREATE TABLE IF NOT EXISTS request_counter (
-                        id BIGINT AUTO_INCREMENT PRIMARY KEY,
-                        pod_name VARCHAR(255) NOT NULL,
-                        requested_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-                    )
-                    """
-                )
-                # 요청에 대한 로그 기록
-                cursor.execute(
-                    "INSERT INTO request_counter (pod_name) VALUES (%s)",
-                    (socket.gethostname(),),
-                )
-                # 현재 디비 시간 기준 총 콜수, 디비시간 쿼리
-                cursor.execute(
-                    "SELECT COUNT(*) AS total_requests, NOW() AS database_time FROM request_counter"
-                )
-                # 조회 결과 1개만 획득
-                result = cursor.fetchone()
+        with db().cursor() as c:
+            c.execute("INSERT INTO reservations(user_id,show_id,seat_id) VALUES (%s,%s,%s)", (session["uid"],sid,seat))
+            rid = c.lastrowid
+    except pymysql.err.IntegrityError as exc:
+        if exc.args[0] != 1062:
+            raise
+        app.logger.info("seat conflict show=%s seat=%s",sid,seat)
+        return seat_page(sid, "방금 다른 관객이 예매한 좌석입니다. 새 좌석을 선택해 주세요."), 409
+    return redirect(url_for("ticket", rid=rid), code=303)
 
-        return {
-            "message": "WAS Pod에서 RDS MySQL로 정상 연결되었습니다.",
-            "was_pod": socket.gethostname(),
-            **result,
-        }
-    except Exception as exc:
-        raise HTTPException(status_code=503, detail=f"RDS connection failed: {exc}") from exc
+
+@app.get("/tickets/<int:rid>")
+@login_required
+def ticket(rid):
+    result = rows("SELECT r.id,m.title,sh.starts_at,s.label FROM reservations r JOIN shows sh ON sh.id=r.show_id JOIN movies m ON m.id=sh.movie_id JOIN seats s ON s.id=r.seat_id WHERE r.id=%s AND r.user_id=%s",(rid,session["uid"]))
+    return render_template("ticket.html", t=result[0]) if result else abort(404)
+
+
+@app.get("/health")
+@app.get("/health/live")
+def live():
+    return {"status":"ok"}
+
+
+@app.get("/health/ready")
+def ready():
+    rows("SELECT id FROM shows LIMIT 1")
+    return {"status":"ready"}
