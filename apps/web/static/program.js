@@ -2,12 +2,13 @@ const filters = document.querySelector(".filters");
 const chart = document.querySelector(".chart");
 const films = [...chart.querySelectorAll(".film")];
 const arrows = [...chart.querySelectorAll(".chart-arrow")];
+const lineup = chart.querySelector(".lineup");
 let active = films[0];
 
 function updateChart() {
   const visible = films.filter((film) => !film.hidden);
   films.forEach((film) => film.classList.toggle("spotlight", film === active));
-  chart.classList.toggle("alternate", visible.length > 1 && active !== visible[0]);
+  lineup.style.setProperty("--active-index", Math.max(0, visible.indexOf(active)));
   arrows.forEach((arrow) => { arrow.hidden = visible.length < 2; });
 }
 
@@ -25,7 +26,9 @@ filters.addEventListener("click", (event) => {
 });
 
 arrows.forEach((arrow) => arrow.addEventListener("click", () => {
-  active = films.find((film) => film !== active && !film.hidden) || active;
+  const visible = films.filter((film) => !film.hidden);
+  const direction = arrow.classList.contains("next") ? 1 : -1;
+  active = visible[(visible.indexOf(active) + direction + visible.length) % visible.length];
   updateChart();
 }));
 updateChart();

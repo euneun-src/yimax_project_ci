@@ -1,3 +1,5 @@
+import json
+from pathlib import Path
 import os
 import secrets
 from functools import wraps
@@ -57,7 +59,11 @@ def context():
 
 @app.get("/")
 def home():
-    return render_template("home.html", movies=rows("SELECT * FROM movies ORDER BY id"))
+    chart = json.loads(Path(__file__).with_name("movie_chart.json").read_text(encoding="utf-8"))
+    show_ids = {row["movie_id"]: row["show_id"] for row in rows(
+        "SELECT movie_id, MIN(id) AS show_id FROM shows GROUP BY movie_id"
+    )}
+    return render_template("home.html", chart=chart, show_ids=show_ids)
 
 
 @app.route("/login", methods=["GET", "POST"])

@@ -1,27 +1,32 @@
 {% extends 'base.html' %}
 {% block body %}
 <section id="movies" class="program">
-  <div class="program-title"><h1>영화</h1><div class="filters" aria-label="영화 필터"><button aria-pressed="true" data-filter="all">무비차트</button><button aria-pressed="false" data-filter="open">현재상영작</button><button aria-pressed="false" data-filter="soon">상영예정</button></div></div>
+  <div class="program-title"><h1>영화</h1><div class="filters" aria-label="영화 필터"><button aria-pressed="true" data-filter="all">무비차트</button><button aria-pressed="false" data-filter="open">개봉 예정 외</button><button aria-pressed="false" data-filter="soon">상영예정</button></div></div>
   <div class="chart">
   <button class="chart-arrow prev" aria-label="이전 영화">‹</button>
   <div class="lineup">
-    {% for m in movies %}
-    <article class="film" data-status="{{ 'open' if m.id == 1 else 'soon' }}">
-      <div class="art art-{{m.id}}" aria-hidden="true">
-        <div class="film-type">{{ 'IMAX' if m.id == 1 else 'COMING SOON' }}</div>
-        <div class="wordmark">{{ 'DUNE' if m.id == 1 else 'DOOMSDAY' }}{% if m.id == 1 %}<em>PART THREE</em>{% endif %}</div>
-        <b class="film-rank">{{ loop.index }}</b>
+    {% for movie in chart.movies %}
+    {% set show_id = show_ids.get(movie.movie_id) %}
+    <article class="film" data-status="{{ 'soon' if movie.release_date and movie.release_date > chart.as_of else 'open' }}">
+      <div class="art chart-art">
+        {% if movie.poster %}<img src="{{ movie.poster }}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden = true; this.nextElementSibling.hidden = false;">{% endif %}
+        <span class="chart-art-title"{% if movie.poster %} hidden{% endif %}>{{ movie.title }}</span>
+        <b class="film-rank" aria-hidden="true">{{ loop.index }}</b>
       </div>
-      <div class="film-body"><div><h2>{{m.title}}</h2><p>{{ '용산아이파크몰 · IMAX' if m.id == 1 else '상영 일정 준비 중' }}</p></div>
-        {% if m.id == 1 %}<a class="btn" href="/shows/1">예매하기 ↗</a>{% else %}<button disabled>예매 준비 중</button>{% endif %}
+      <div class="film-body">
+        <h2>{{ movie.title }}</h2>
+        <p>예매율 {{ movie.rate }}%{% if movie.release_date %} · {{ movie.release_date | replace('-', '.') }} 개봉{% endif %}</p>
+        {% if show_id %}<a class="btn" href="{{ url_for('show', sid=show_id) }}">예매하기 ↗</a>
+        {% else %}<span class="chart-no-show">예매 가능 회차 없음</span>{% endif %}
       </div>
     </article>
     {% endfor %}
   </div>
   <button class="chart-arrow next" aria-label="다음 영화">›</button>
   </div>
+  <p class="chart-source"><a href="https://cgv.co.kr/">CGV 무비차트</a> · {{ chart.as_of }}</p>
 </section>
 {% include "events.html" %}
 
-<script src="/static/program.js"></script>
+<script src="/static/program.js?v=chart30"></script>
 {% endblock %}
