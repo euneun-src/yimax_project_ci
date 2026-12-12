@@ -1,8 +1,0 @@
-# 수집에 필요한 브라우저를 별도 컨테이너에서 실행
-# CGV가 403을 반환하거나 브라우저 실행이 실패해도 yimax 서버가 계속 돌아가게 하기 위함
-
-FROM mcr.microsoft.com/playwright/python:v1.66.0-noble
-WORKDIR /chart
-RUN pip install --no-cache-dir playwright==1.66.0
-COPY chart_data.py refresh_chart.py movie_chart.json ./
-CMD ["python", "-u", "refresh_chart.py"]

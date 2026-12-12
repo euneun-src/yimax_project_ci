@@ -1,9 +1,9 @@
+import json
 import os
 import secrets
 from functools import wraps
 
 import pymysql
-from chart_data import load_chart
 from flask import Flask, abort, g, redirect, render_template, request, session, url_for
 from werkzeug.security import check_password_hash
 
@@ -58,7 +58,8 @@ def context():
 
 @app.get("/")
 def home():
-    chart = load_chart()
+    with app.open_resource("movie_chart.json") as snapshot:
+        chart = json.load(snapshot)
     show_ids = {row["movie_id"]: row["show_id"] for row in rows(
         "SELECT movie_id, MIN(id) AS show_id FROM shows GROUP BY movie_id"
     )}

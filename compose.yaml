@@ -5,8 +5,6 @@ services:
     depends_on: [was-service]
   was-service:
     build: ./apps/was
-    volumes:
-      - chart-cache:/chart-cache:ro
     environment:
       DB_HOST: db
       DB_USER: yimax
@@ -17,15 +15,6 @@ services:
     depends_on:
       db:
         condition: service_healthy
-  chart-refresh:
-    build:
-      context: ./apps/was
-      dockerfile: Dockerfile.chart
-    init: true
-    shm_size: 256m
-    restart: unless-stopped
-    volumes:
-      - chart-cache:/chart-cache
   db:
     image: mysql:8.4
     environment:
@@ -43,4 +32,3 @@ services:
       retries: 40
 volumes:
   mysql-data:
-  chart-cache:

@@ -10,3 +10,4 @@ services:
     command: ["flask", "--app", "app", "--debug", "run", "--host", "0.0.0.0", "--port", "8000", "--no-debugger"]
     volumes:
       - ./apps/was/templates:/app/templates:ro
+      - ./apps/was/movie_chart.json:/app/movie_chart.json:ro
