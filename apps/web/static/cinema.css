@@ -387,15 +387,25 @@ body::before, body::after {
   z-index: -1;
   pointer-events: none;
 }
-body::before {
+/* body::before {
   background: radial-gradient(ellipse at 38% 50%, #a82f51 0%, #651d3b 15%, transparent 34%);
   opacity: .47;
-  animation: ambient-light-red 14s linear infinite;
+  animation: ambient-light-red 9s linear infinite;
 }
 body::after {
-  background: radial-gradient(ellipse at 62% 54%, #74499b 0%, #4a285e 14%, transparent 33%);
+  background: radial-gradient(ellipse at 62% 54%, #4b2f65 0%, #311a3e 14%, transparent 33%);
   opacity: .52;
-  animation: ambient-light-violet 18s linear -7s infinite;
+  animation: ambient-light-violet 11s linear -7s infinite;
+} */
+body::before {
+  background: radial-gradient(ellipse at 38% 50%, #bd5f34 0%, #9c4026 15%, transparent 34%);
+  opacity: .47;
+  animation: ambient-light-red 9s linear infinite;
+}
+body::after {
+  background: radial-gradient(ellipse at 62% 54%, #48652f 0%, #1b3e1a 14%, transparent 33%);
+  opacity: .52;
+  animation: ambient-light-violet 11s linear -7s infinite;
 }
 @keyframes ambient-light-red {
   0% { transform: translate3d(12vw, -7vh, 0) rotate(0deg); }
@@ -418,14 +428,22 @@ body::after {
 }
 
 .home-promotions { display: grid; gap: 12px; margin: 20px 0 26px; }
+.movie-search-panel {
+  padding: 38px 16px;
+  border-radius: 26px;
+  background: #fbfbfb16;
+  color: #ffffff;
+  font-size: 14px;
+}
+.movie-search-panel h2 { margin: 0 0 10px; font-size: 20px; font-weight: 750; }
 .movie-search-preview {
   display: flex;
   align-items: center;
-  gap: 13px;
-  padding: 11px 16px;
-  border: 1px solid #ffffff30;
-  border-radius: 999px;
-  background: #ffffff12;
+  gap: 8px;
+  padding: 4px 7px 4px 14px;
+  border: 1px solid #e4e4e4;
+  border-radius: 10px;
+  background: #f4f4f5;
 }
 .movie-search-preview input {
   flex: 1;
@@ -433,15 +451,25 @@ body::after {
   background: transparent;
   border: 0;
   font: inherit;
-  opacity: 1;
-  color: #d5cbd0;
+  padding-block: 8px;
+  color: #171717;
 }
-.movie-search-preview input::placeholder { color: #d5cbd0; opacity: 1; }
+.movie-search-preview input::placeholder { color: #666; opacity: 1; }
+.movie-search-preview button:disabled {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #222;
+}
 .search-glass {
   position: relative;
   width: 13px;
   height: 13px;
-  border: 1.5px solid #e5dbe0;
+  border: 1.5px solid currentColor;
   border-radius: 50%;
 }
 .search-glass::after {
@@ -451,13 +479,13 @@ body::after {
   height: 1.5px;
   top: 9px;
   left: 9px;
-  background: #e5dbe0;
+  background: currentColor;
   transform: rotate(45deg);
   transform-origin: left center;
 }
 .home-ad {
   padding: 18px 20px;
-  border: 1px solid #ffffff2b;
+  border: 0px solid #ffffff2b;
   border-radius: 13px;
   background: linear-gradient(90deg, #1e1514ec, #31211a65), url('/static/dunes.jpg') center 44% / cover;
   color: #fff4ed;
@@ -499,3 +527,36 @@ body::after {
   background: #251e23;
 }
 #movie-search, #my-tickets { scroll-margin-block-start: 12px; }
+
+.event-banner {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #ffffff26;
+  border-radius: 12px;
+}
+.event-banner img { display: block; width: 100%; aspect-ratio: 2 / 1; object-fit: cover; }
+.event-banner img[hidden] { display: none; }
+.event-caption { padding: 10px 12px 13px; }
+.event-caption h3 { margin: 0 0 4px; font-size: 15px; overflow-wrap: anywhere; }
+.event-caption .event-date { margin: 0; }
+@media (max-width: 420px) {
+  .event-list { grid-template-columns: 1fr; }
+}
+
+.rail nav > .rail-divider {
+  width: min(100%, 100px);
+  margin: 10px 0;
+  padding: 0;
+  border: 0;
+  border-top: 1px solid #ffffff36;
+  border-radius: 0;
+}
+@media (max-width: 650px) {
+  .rail nav > .rail-divider {
+    grid-column: 1 / -1;
+    width: 100%;
+    margin: 4px 0;
+  }
+}
+
+.rail nav > .rail-divider ~ span { font-size: .9em; }

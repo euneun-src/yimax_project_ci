@@ -1,9 +1,25 @@
+{% set banner_base = 'https://cdn.cgv.co.kr/cgvpomscontent/ips/evnt/2026/' %}
+{% set events = [
+  ('국내 최초 SCREENX LED관 오픈', '2026.11.24 – 2026.12.15', '1125/f3ec11fa002d42d7aa605b53f3132e9d.jpg'),
+  ('어벤져스: 둠스데이 사전 예매 이벤트', '2026.12.03 – 2026.12.15', '1211/e7c390364ca44116b33b2e24faf96d2c.jpg'),
+  ('12월의 COD-7 예매 오픈', '2026.12.07 – 2026.12.15', '1207/882d880645714779948527d282b66353.png'),
+  ('듄: 파트 3 IMAX 사전 예매 이벤트', '2026.11.24 – 2026.12.15', '1126/ed1a41734f434f1c93b2552098c02c07.jpg'),
+  ('CGV 일월오봉도 굿즈', '2026.12.04 – 2027.01.02', '1202/bb4f1810bc0a400b9ab677dc4924b6cd.jpg'),
+  ('극장판 짱구 요괴 랜덤 피규어 예약 판매', '2026.12.04 – 2027.01.04', '1204/21751b3f2de04010a5adc2db955ef589.jpg'),
+  ('국내 최초 SCREENX LUX관 오픈', '2026.11.25 – 2026.12.25', '1125/8b802bc1f3704c17b6b3b1b3ba8fb826.jpg'),
+  ('2027년 CGV × 짱구 캘린더 출시', '2026.11.19 – 2026.12.19', '1123/87e658948287464c99b25019b628549d.jpg'),
+] %}
 <section class="events" aria-labelledby="events-title">
   <div class="events-heading"><h2 id="events-title">이벤트 &amp; 혜택</h2></div>
   <div class="event-list">
-    <article class="event-card event-dunes"><small>특별 상영</small><h3>모래폭풍을 IMAX로</h3><span class="event-date">12.19 (토) · 19:30</span><p>듄: 파트 3 · 용산아이파크몰 특별 회차</p><a href="/shows/1">상영 시간 보기 ↗</a></article>
-    <article class="event-card event-night"><small>시사회</small><h3>둠스데이 프리뷰 나이트</h3><span class="event-date">12.18 (금) · 용산</span><p>개봉 전 한발 먼저 만나는 특별 시사회</p></article>
-    <article class="event-card event-combo"><small>매점 혜택</small><h3>팝콘 콤보 위크</h3><span class="event-date">12.14 — 12.20</span><p>달콤한 팝콘과 탄산음료로 즐기는 영화 한 편</p></article>
-    <article class="event-card event-goods"><small>관람 특전</small><h3>한정판 아트카드</h3><span class="event-date">12.19 — 소진 시</span><p>극장에서 만난 한 장면을 아트카드로</p></article>
+    {% for title, dates, banner in events %}
+    <article class="event-banner">
+      <img src="{{ banner_base }}{{ banner }}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden = true">
+      <div class="event-caption">
+        <h3>{{ title }}</h3>
+        <p class="event-date">{{ dates }}</p>
+      </div>
+    </article>
+    {% endfor %}
   </div>
 </section>

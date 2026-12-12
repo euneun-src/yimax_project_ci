@@ -52,17 +52,20 @@
   </p>
 </section>
 <div class="home-promotions">
-  <div id="movie-search" class="movie-search-preview" role="search" aria-label="영화 검색 미리보기">
-    <span class="search-glass" aria-hidden="true"></span>
-    <input type="search" aria-label="영화 제목 검색" placeholder="영화 제목을 검색해 보세요" disabled>
-  </div>
   <aside class="home-ad" aria-label="시연용 광고">
-    <span class="home-ad-label">AD · 시연용</span>
+    <span class="home-ad-label">AD</span>
     <h2>스크린이 커지면, 모험도 커진다</h2>
     <p>용산아이파크몰 IMAX 특별 상영</p>
   </aside>
+  <section id="movie-search" class="movie-search-panel" aria-labelledby="movie-search-title">
+    <h2 id="movie-search-title">무엇을 찾고 계신가요?</h2>
+    <div class="movie-search-preview">
+      <input type="search" aria-label="영화 제목 검색" placeholder="'🎁 경품 이벤트'를 검색해 보세요 !" disabled>
+      <button type="button" aria-label="검색하기" disabled><span class="search-glass" aria-hidden="true"></span></button>
+    </div>
+  </section>
 </div>
 {% include "events.html" %}
 
-<script src="/static/program.js?v=loop-chart"></script>
+<script src="/static/program.js?v=search-preview"></script>
 {% endblock %}
