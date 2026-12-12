@@ -8,14 +8,22 @@ let active = films[0];
 function updateChart() {
   const visible = films.filter((film) => !film.hidden);
   films.forEach((film) => film.classList.toggle("spotlight", film === active));
-  lineup.style.setProperty("--active-index", Math.max(0, visible.indexOf(active)));
+  const activeIndex = visible.indexOf(active);
+  const hasNeighbors = visible.length > 1;
+  const firstIndex = hasNeighbors ? (activeIndex + visible.length - 1) % visible.length : 0;
+  for (const [index, film] of visible.entries()) {
+    const order = (index - firstIndex + visible.length) % visible.length;
+    film.style.order = order;
+    film.inert = order > 2;
+  }
+  lineup.style.setProperty("--active-index", hasNeighbors ? 1 : 0);
   arrows.forEach((arrow) => { arrow.hidden = visible.length < 2; });
 }
 
 filters.addEventListener("click", (event) => {
   const button = event.target.closest("[data-filter]");
   if (!button) return;
-  for (const option of filters.querySelectorAll("button")) {
+  for (const option of filters.querySelectorAll("[data-filter]")) {
     option.setAttribute("aria-pressed", String(option === button));
   }
   for (const film of films) {

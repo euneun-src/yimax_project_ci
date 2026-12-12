@@ -1,7 +1,24 @@
 {% extends 'base.html' %}
 {% block body %}
 <section id="movies" class="program">
-  <div class="program-title"><h1>영화</h1><div class="filters" aria-label="영화 필터"><button aria-pressed="true" data-filter="all">무비차트</button><button aria-pressed="false" data-filter="open">개봉 예정 외</button><button aria-pressed="false" data-filter="soon">상영예정</button></div></div>
+  <div class="program-title">
+    <div class="program-categories" aria-label="콘텐츠 메뉴">
+      <h1>🍿 영화</h1>
+      <button type="button" disabled>이벤트/혜택</button>
+      <button type="button" disabled>어벤져스</button>
+      <button type="button" disabled>듄: 파트3</button>
+      <button type="button" disabled>단체/대관</button>
+      <button type="button" disabled>액티비티</button>
+    </div>
+    <div class="filters" aria-label="영화 필터">
+      <button type="button" aria-pressed="true" data-filter="all">무비차트</button>
+      <button type="button" aria-pressed="false" data-filter="open">현재상영작</button>
+      <button type="button" aria-pressed="false" data-filter="soon">상영예정</button>
+      <button type="button" disabled>ICECON</button>
+      <button type="button" disabled>아트하우스</button>
+      <button type="button" disabled>CGC Only</button>
+    </div>
+  </div>
   <div class="chart">
   <button class="chart-arrow prev" aria-label="이전 영화">‹</button>
   <div class="lineup">
@@ -14,11 +31,12 @@
         <b class="film-rank" aria-hidden="true">{{ loop.index }}</b>
       </div>
       <div class="film-body">
-        <h2>{{ movie.title }}</h2>
-        <p>{{ movie.rating or '관람등급 미표시' }} · 예매율 {{ movie.rate }}%</p>
-        <p>누적 관객수 {{ (movie.audience ~ ' 명') if movie.audience else '—' }}</p>
+        {% set rating_icons = {'전체 관람가': ('ALL', 'all'), '12세 관람가': ('12', '12'), '15세 관람가': ('15', '15'), '청소년 관람불가': ('19', '19')} %}
+        {% set rating = rating_icons.get(movie.rating) %}
+        <h2><span class="film-title">{{ movie.title }}</span>{% if movie.rating %} <span class="rating-icon rating-{{ rating[1] if rating else 'unknown' }}" role="img" aria-label="{{ movie.rating }}" title="{{ movie.rating }}">{{ rating[0] if rating else '?' }}</span>{% endif %}</h2>
+        <p class="film-stats"><span>예매율 {{ '%.1f' | format(movie.rate | float) }}%</span><span aria-hidden="true">·</span><span>누적 {{ movie.audience or '-' }}</span></p>
         {% if show_id %}<a class="btn" href="{{ url_for('show', sid=show_id) }}">예매하기 ↗</a>
-        {% else %}<span class="chart-no-show">예매 가능 회차 없음</span>{% endif %}
+        {% else %}<button type="button" disabled>예매하기</button>{% endif %}
       </div>
     </article>
     {% endfor %}
@@ -27,13 +45,24 @@
   </div>
   <p class="chart-source">
     {% if chart.collected_at %}
-    마지막 데이터 수집 성공 시각(KST) · <time datetime="{{ chart.collected_at }}">{{ chart.collected_at[:16] | replace('T', ' ') }}</time>
+    마지막 데이터 수집 시각(KST) · <time datetime="{{ chart.collected_at }}">{{ chart.collected_at[:16] | replace('T', ' ') }}</time>
     {% else %}
     데이터 기준일 <time datetime="{{ chart.as_of }}">{{ chart.as_of }}</time>
     {% endif %}
   </p>
 </section>
+<div class="home-promotions">
+  <div id="movie-search" class="movie-search-preview" role="search" aria-label="영화 검색 미리보기">
+    <span class="search-glass" aria-hidden="true"></span>
+    <input type="search" aria-label="영화 제목 검색" placeholder="영화 제목을 검색해 보세요" disabled>
+  </div>
+  <aside class="home-ad" aria-label="시연용 광고">
+    <span class="home-ad-label">AD · 시연용</span>
+    <h2>스크린이 커지면, 모험도 커진다</h2>
+    <p>용산아이파크몰 IMAX 특별 상영</p>
+  </aside>
+</div>
 {% include "events.html" %}
 
-<script src="/static/program.js?v=chart30"></script>
+<script src="/static/program.js?v=loop-chart"></script>
 {% endblock %}
