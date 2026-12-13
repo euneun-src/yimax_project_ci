@@ -155,16 +155,13 @@ def show(sid):
                            dates=dates, capacity=capacity)
 
 
-# A1-H2 on the old 10x10 demo grid remain valid for historical tickets only.
-ACTIVE_SEAT = "s.label NOT REGEXP '^[A-H][12]$'"
 WHEELCHAIR = {"A17", "A18", "A19", "A22", "A23", "A24"}
 
 
 def auditorium(sid):
-    seats = rows(f"""
+    seats = rows("""
         SELECT s.id, s.label, r.id AS booked
         FROM seats s LEFT JOIN reservations r ON r.seat_id=s.id AND r.show_id=%s
-        WHERE {ACTIVE_SEAT}
         ORDER BY LEFT(s.label,1), CAST(SUBSTRING(s.label,2) AS UNSIGNED)
     """, (sid,))
     for seat in seats:
@@ -195,7 +192,7 @@ def seats(sid):
 def reserve(sid):
     show_info(sid)
     seat = request.form.get("seat", type=int)
-    if not seat or not rows(f"SELECT s.id FROM seats s WHERE s.id=%s AND {ACTIVE_SEAT}", (seat,)):
+    if not seat or not rows("SELECT id FROM seats WHERE id=%s", (seat,)):
         abort(400)
     try:
         with db().cursor() as c:

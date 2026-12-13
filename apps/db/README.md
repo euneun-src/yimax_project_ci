@@ -1,6 +1,6 @@
 # Database initialization
 
-The local Compose project initializes MySQL from 01-schema.sql, 02-demo.sql and 03-imax.sql
+The local Compose project initializes MySQL from 01-schema.sql, 02-demo.sql, 03-imax.sql and 04-demo-occupancy.sql
 on its first start. The demo seed includes shared test credentials.
 
 For EKS, verify the target database and existing tables first, then apply the
@@ -16,4 +16,6 @@ Run locally from the repository root:
 
 Open http://127.0.0.1:18088/. The test books one available seat per run.
 
-For an existing 100-seat demo, apply 03-imax.sql once before starting the updated WAS. Existing reservations keep their seat IDs.
+The IMAX layout contains 624 seats. For existing volumes, applying 03-imax.sql adds missing seats but does not delete any records. Check for obsolete seats and linked reservations before upgrading the WAS.
+
+Only for local demos, 04-demo-occupancy.sql fills 584 seats for show 1 on a fresh 624-seat layout. It skips existing bookings. The 40 open seats include I22, K23 and L24 in rows H–M.
