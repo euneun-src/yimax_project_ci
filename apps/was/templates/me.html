@@ -15,10 +15,44 @@
       <h2>예매/결제내역 <em>{{ tickets|length }}건</em></h2>
       <a href="/#movies">영화 고르기 ↗</a>
     </div>
+    {% macro stamp(dt) -%}
+      {{ dt.strftime('%Y.%m.%d') }} ({{ '월화수목금토일'[dt.weekday()] }}) {{ dt.strftime('%H:%M') }}
+    {%- endmacro %}
     {% for t in tickets %}
-    <a class="my-line my-ticket" href="/tickets/{{ t.id }}">
-      <strong>{{ t.title }}</strong><span>{{ t.label }} · 상세 보기 〉</span>
-    </a>
+    <article class="my-ticket">
+      <a href="/tickets/{{ t.id }}">
+        <div class="pass-body">
+          <div class="pass-top">
+            <span>YIMAX · IMAX</span>
+            {# 데모에서는 예매 1건을 일반 1인 결제완료로 표시한다. #}
+            <div class="pass-status">
+              <b>결제완료</b>
+              <svg class="pass-link" viewBox="0 0 24 24" role="img" aria-label="예매 상세 보기">
+                <path d="m8 4 8 8-8 8"/>
+              </svg>
+            </div>
+          </div>
+          <div class="pass-film">
+            <div class="pass-art">
+              {% if posters.get(t.movie_id) %}
+              <img src="{{ posters[t.movie_id] }}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true">
+              {% endif %}
+            </div>
+            <div>
+              <h3>{{ t.title }}</h3>
+              <time datetime="{{ t.starts_at.isoformat() }}">{{ stamp(t.starts_at) }}</time>
+              <div>용산아이파크몰 · 일반 1명</div>
+              <strong>15,000원</strong>
+            </div>
+          </div>
+          <div class="pass-booked">예매 일시 · {{ stamp(t.booked_kst) }}</div>
+        </div>
+        <div class="pass-stub">
+          <div><span>좌석</span><b>{{ t.label }}</b></div>
+          <div class="pass-number">{{ t.number }}</div>
+        </div>
+      </a>
+    </article>
     {% else %}
     <p>아직 예매한 티켓이 없습니다.</p>
     {% endfor %}

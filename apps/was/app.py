@@ -86,11 +86,33 @@ def logout():
     return redirect(url_for("home"))
 
 
+def user_tickets(rid=None):
+    sql = """
+        SELECT r.id, m.id AS movie_id, m.title, s.label, sh.starts_at,
+               TIMESTAMPADD(SECOND, UNIX_TIMESTAMP(r.created_at), TIMESTAMP '1970-01-01 09:00:00') AS booked_kst
+        FROM reservations r
+        JOIN seats s ON s.id=r.seat_id
+        JOIN shows sh ON sh.id=r.show_id
+        JOIN movies m ON m.id=sh.movie_id
+        WHERE r.user_id=%s
+    """
+    args = [session["uid"]]
+    if rid is not None:
+        sql += " AND r.id=%s"
+        args.append(rid)
+    tickets = rows(sql + " ORDER BY r.id DESC", tuple(args))
+    for ticket in tickets:
+        ticket["number"] = f"{ticket['booked_kst']:%Y-%m%d-%H%M}-{ticket['id']:04d}"
+    return tickets
+
+
 @app.get("/me")
 @login_required
 def mypage():
-    tickets = rows("SELECT r.id,m.title,s.label FROM reservations r JOIN seats s ON s.id=r.seat_id JOIN shows sh ON sh.id=r.show_id JOIN movies m ON m.id=sh.movie_id WHERE r.user_id=%s ORDER BY r.id DESC", (session["uid"],))
-    return render_template("me.html", tickets=tickets)
+    tickets = user_tickets()
+    with app.open_resource("movie_chart.json") as snapshot:
+        posters = {m["movie_id"]: m.get("poster") for m in json.load(snapshot)["movies"] if "movie_id" in m}
+    return render_template("me.html", tickets=tickets, posters=posters)
 
 
 def show_info(sid):
@@ -137,7 +159,7 @@ def reserve(sid):
 @app.get("/tickets/<int:rid>")
 @login_required
 def ticket(rid):
-    result = rows("SELECT r.id,m.title,sh.starts_at,s.label FROM reservations r JOIN shows sh ON sh.id=r.show_id JOIN movies m ON m.id=sh.movie_id JOIN seats s ON s.id=r.seat_id WHERE r.id=%s AND r.user_id=%s",(rid,session["uid"]))
+    result = user_tickets(rid)
     return render_template("ticket.html", t=result[0]) if result else abort(404)
 
 

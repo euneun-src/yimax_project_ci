@@ -26,19 +26,60 @@
   font-size:13px; font-style:normal; font-weight:700; letter-spacing:0;
 }
 .my-line a { color:#ffaaa0; font-size:13px; }
-.my-ticket {
-  padding:14px 16px; border-radius:12px;
-  background:#100e1699; border:1px solid #ffffff1f;
-  transition:background-color .18s, border-color .18s;
+.my-ticket + .my-ticket { margin-top:14px; }
+#my-tickets .my-ticket a {
+  position:relative; --stub:clamp(144px,23cqi,180px);
+  display:grid; grid-template-columns:minmax(0,1fr) var(--stub);
+  color:#fff; text-decoration:none; font-size:14px; line-height:1.5;
+  background:linear-gradient(115deg,#211b22df,#100e16bb);
+  border-radius:16px; overflow:hidden; box-shadow:inset 0 0 0 1px #ffffff20;
+  mask:radial-gradient(circle at calc(100% - var(--stub)) 0,transparent 9px,#000 10px) top / 100% 51% no-repeat,
+       radial-gradient(circle at calc(100% - var(--stub)) 100%,transparent 9px,#000 10px) bottom / 100% 51% no-repeat;
 }
-.my-ticket + .my-ticket { margin-top:8px; }
-.my-ticket strong {
-  padding-left:12px; border-left:3px solid #ff646b;
-  font-size:15px; font-weight:600; overflow-wrap:anywhere;
+#my-tickets .my-ticket a:is(:hover,:focus-visible) { box-shadow:inset 0 0 0 2px #ff88879c; }
+.pass-body { padding:18px 22px; border-left:4px solid #f35460; }
+.pass-top, .pass-film { display:flex; align-items:center; gap:14px; }
+.pass-top { justify-content:space-between; flex-wrap:wrap; gap:6px; }
+.pass-top span { font-size:12px; font-weight:850; letter-spacing:2px; color:#ff9093; }
+.pass-top b { padding:3px 9px; font-size:12px; border-radius:20px; background:#ff606324; color:#ffb3af; }
+.pass-film { margin:14px 0; color:#cbc1cb; overflow-wrap:anywhere; }
+.pass-art {
+  flex:0 0 clamp(66px,13cqi,86px); aspect-ratio:7/10; border-radius:7px; overflow:hidden;
+  background:#30262b url('/static/logo.png') center/85% auto no-repeat;
 }
-.my-ticket span { margin-left:auto; color:#d5cbd3; font-size:13px; }
-#my-tickets .my-ticket:is(:hover,:focus-visible) {
-  background:#ffffff0e; border-color:#ff898880; color:white; text-decoration:none;
+.pass-art img { width:100%; height:100%; object-fit:cover; vertical-align:top; }
+.pass-film h3 { margin:0 0 5px; font-size:clamp(17px,3cqi,22px); line-height:1.25; color:white; }
+.pass-film strong { display:block; margin-top:6px; color:white; font-size:16px; }
+.pass-booked { font-size:12px; color:#b9aeb9; }
+.pass-stub {
+  display:flex; flex-direction:column; justify-content:center; align-items:center; gap:14px;
+  background:#ffffff06; border-left:2px dashed #ffffff38; text-align:center; color:#cfc4cf; font-size:12px;
+}
+.pass-stub b { display:block; color:white; font-size:32px; line-height:1.1; }
+.pass-number { width:min(90%,154px); white-space:nowrap; font-size:11px; font-variant-numeric:tabular-nums; }
+.pass-number::before {
+  content:""; display:block; height:42px; margin-bottom:4px;
+  background:repeating-linear-gradient(90deg,#dfd7de 0 2px,transparent 2px 4px,#dfd7de 4px 5px,transparent 5px 7px,#dfd7de 7px 11px,transparent 11px 14px,#dfd7de 14px 15px,transparent 15px 17px);
+}
+.pass-status { display:flex; align-items:center; gap:6px; margin-left:auto; }
+.pass-link {
+  width:24px; height:24px; fill:none; stroke:currentColor; stroke-width:2.4;
+  stroke-linecap:round; stroke-linejoin:round; color:#fff;
+}
+.my-ticket a:is(:hover,:focus-visible) .pass-link { color:#ff928b; transform:translateX(3px); }
+@container (max-width:540px) {
+  #my-tickets .my-ticket a {
+    --stub:80px;
+    grid-template-columns:1fr; grid-template-rows:auto var(--stub);
+    mask:radial-gradient(circle at 0 calc(100% - var(--stub)),transparent 8px,#000 9px) left / 51% 100% no-repeat,
+         radial-gradient(circle at 100% calc(100% - var(--stub)),transparent 8px,#000 9px) right / 51% 100% no-repeat;
+  }
+  .pass-body { padding:14px; border-left:none; border-top:3px solid #f35460; }
+  .pass-film { gap:10px; font-size:12px; }
+  .pass-stub { flex-direction:row; justify-content:space-evenly; gap:4px; border-left:none; border-top:2px dashed #ffffff38; }
+  .pass-stub b { font-size:24px; }
+  .pass-number { width:min(68%,160px); }
+  .pass-number::before { height:32px; }
 }
 #my-tickets p { margin:12px 0 0; font-size:14px; }
 .my-page .my-note { font-size:13px; margin:20px 0 10px; }
