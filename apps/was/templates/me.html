@@ -1,1 +1,61 @@
-{% extends 'base.html' %}{% block body %}<section class="panel"><small>MY YIMAX</small><h1>{{session.username}}님의 마이페이지</h1><a class="btn" href="/#movies">영화 고르기 ↗</a><h2 id="my-tickets">내 예매</h2>{% for t in tickets %}<p><a class="textlink" href="/tickets/{{t.id}}">{{t.title}} · {{t.label}} · 예매 상세 →</a></p>{% else %}<p>아직 예매한 티켓이 없습니다.</p>{% endfor %}<form method="post" action="/logout"><input type="hidden" name="token" value="{{token}}"><button>로그아웃</button></form></section>{% endblock %}
+{% extends 'base.html' %}
+{% block title %}마이페이지{% endblock %}
+{% block body %}
+<section class="panel my-page">
+  <div class="my-profile">
+    <span class="my-avatar" aria-hidden="true">{{ session.username[:1]|upper }}</span>
+    <div>
+      <small>MY YIMAX</small>
+      <h1>{{ session.username }}님</h1>
+    </div>
+  </div>
+
+  <section id="my-tickets">
+    <div class="my-line">
+      <h2>예매/결제내역 <em>{{ tickets|length }}건</em></h2>
+      <a href="/#movies">영화 고르기 ↗</a>
+    </div>
+    {% for t in tickets %}
+    <a class="my-line my-ticket" href="/tickets/{{ t.id }}">
+      <strong>{{ t.title }}</strong><span>{{ t.label }} · 상세 보기 〉</span>
+    </a>
+    {% else %}
+    <p>아직 예매한 티켓이 없습니다.</p>
+    {% endfor %}
+  </section>
+
+  <p class="my-note">내 정보 관리</p>
+  {% set groups = [
+    ('나의 정보 관리', 'M4 5h16v14H4z M8 5v14 M16 5v14 M4 10h4 M16 10h4 M4 14h4 M16 14h4', ['내가 본 영화','찜한 영화','보관함','예매/결제내역','단체대관 예약결제내역','내 차량번호 조회','자주가는 YIMAX']),
+    ('나의 혜택', 'M3 8h18v4H3z M5 12v9h14v-9 M12 8v13 M12 8C2 8 7 -2 12 8C17 -2 22 8 12 8', ['보유 쿠폰','포인트']),
+    ('계정 관리', 'M5 10h14v11H5z M8 10V7a4 4 0 1 1 8 0v3 M12 14v3', ['회원정보 수정','비밀번호 변경','로그아웃']),
+    ('예매/예약', 'M3 5h18v5a2 2 0 0 0 0 4v5H3v-5a2 2 0 0 0 0-4z M15 8v2m0 4v2', ['영화별 예매','극장별 예매','예매 취소내역','포토플레이(Premium)','포토플레이(Basic)','단체대관(MY CINEMA)']),
+    ('이벤트 참여', 'M4 5h16v16H4z M8 3v4 M16 3v4 M4 10h16 M9 15l2 2 4-4', ['이벤트 참여내역','COD-7','이벤트 전체보기','제휴 포인트 적립','실관람객 등록','클럽서비스','VIP라운지']),
+    ('시네마', 'M3 4h18v14H3z M8 21h8 M10 8l5 3-5 3z', ['무비 차트','상영예정','현재상영작','아트하우스','특별관','YIMAX찾기']),
+    ('액티비티', 'M12 3l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z', ['피커스','미션브레이크','볼링펍','롤롤','씨네드쉐프']),
+    ('씨네톡', 'M4 4h16v13H10l-6 4z M8 9h8 M8 13h5', ['추천','씨네톡검색','내가 작성한 글','댓글','좋아요']),
+    ('고객센터', 'M3 13v-1a9 9 0 0 1 18 0v5q0 4-8 4 M3 12h4v6H3z M21 12h-4v6h4z', ['고객센터 안내','나의 문의내역','자주 찾는 질문','공지사항','1:1 문의']),
+  ] %}
+  <div class="my-grid">
+    {% for title, icon, items in groups %}
+    <section>
+      <h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="{{ icon }}"/></svg>{{ title }}</h2>
+      {% for item in items %}
+        {% if item == '로그아웃' %}
+        <form method="post" action="/logout">
+          <input type="hidden" name="token" value="{{token}}">
+          <button>{{ item }}</button>
+        </form>
+        {% elif item == '영화별 예매' %}
+        <a href="/#movies">{{ item }} ↗</a>
+        {% elif item == '예매/결제내역' %}
+        <a href="#my-tickets">{{ item }} ↑</a>
+        {% else %}
+        <span aria-disabled="true">{{ item }}</span>
+        {% endif %}
+      {% endfor %}
+    </section>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}
