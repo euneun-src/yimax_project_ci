@@ -79,7 +79,7 @@
           <button>{{ item }}</button>
         </form>
         {% elif item == '영화별 예매' %}
-        <a href="/#movies">{{ item }} ↗</a>
+        <a href="{{ url_for('show', sid=1) }}">{{ item }} ↗</a>
         {% elif item == '예매/결제내역' %}
         <a href="#my-tickets">{{ item }} ↑</a>
         {% else %}

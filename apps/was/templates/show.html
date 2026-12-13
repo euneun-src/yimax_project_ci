@@ -1,25 +1,67 @@
 {% extends 'base.html' %}
+{% block title %}영화별 예매{% endblock %}
 {% block body %}
-<section class="booking">
-  <div class="booking-cover">
+<section class="booking screening">
+  <div class="screen-hero">
     <div class="booking-top"><h1>영화별 예매</h1><a href="/" aria-label="예매 닫기">×</a></div>
-    <div class="formats"><span>전체</span><b>IMAX</b></div>
-    <div class="booking-poster"></div>
-    <h2>{{ show.title }}</h2>
+    <span class="format-all">전체</span>
+    <div class="reel" role="group" aria-label="영화 선택" data-selected="{{ selected }}">
+      {% for movie in movies %}
+      <button class="reel-film" aria-label="{{ movie.title }}" data-rating="{{ movie.rating or '' }}"
+              aria-pressed="{{ 'true' if loop.index0 == selected else 'false' }}">
+        <span>{{ movie.title }}</span>
+        {% if movie.poster %}<img src="{{ movie.poster }}" alt="" referrerpolicy="no-referrer" onerror="this.hidden=true">{% endif %}
+      </button>
+      {% endfor %}
+      <button class="reel-arrow" data-step="-1" aria-label="이전 영화">‹</button>
+      <button class="reel-arrow" data-step="1" aria-label="다음 영화">›</button>
+    </div>
+    <h2 aria-live="polite"><span id="reel-title">{{ movies[selected].title }}</span><span id="reel-rating" class="rating-icon" hidden></span></h2>
   </div>
-  <div class="booking-body">
-    <h2>{{ show.starts_at.strftime('%Y년 %m월') }}</h2>
-    <div class="calendar" aria-label="상영 날짜">
-      {% for day in range(show.starts_at.day - 3, show.starts_at.day + 4) %}
-      <button type="button" {{ 'aria-pressed=true' if day == show.starts_at.day else 'disabled' }}>{{ day }}</button>
+  <div class="schedule">
+    <div class="date-strip">
+    <button class="date-arrow" data-shift="-1" aria-label="이전 날짜">‹</button>
+    <div class="week" role="group" aria-label="상영 날짜">
+      {% for day in dates %}
+      <button aria-label="{{ day.month }}월 {{ day.day }}일" data-weekday="{{ day.weekday() }}" data-day="{{ day.isoformat() }}" aria-pressed="{{ 'true' if day == show.starts_at.date() else 'false' }}">
+        {{ '월화수목금토일'[day.weekday()] }}<strong>{{ day.day }}</strong>
+      </button>
       {% endfor %}
     </div>
-    <h2>용산아이파크몰</h2>
-    <p>IMAX</p>
-    <div class="times">
-      <button disabled>12:00</button><button disabled>15:40</button>
-      <a class="show-slot" href="{{ url_for('seats', sid=show.id) }}"><strong>{{ show.starts_at.strftime('%H:%M') }}</strong><span>좌석 선택</span></a>
+    <button class="date-arrow" data-shift="1" aria-label="다음 날짜">›</button>
+    </div>
+    <div class="periods" role="group" aria-label="시간대">
+      {% for period in ['전체','오전','오후','18시 이후','심야'] %}
+      <button aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ period }}</button>
+      {% endfor %}
+    </div>
+    <div class="cinema-choice"><h3>용산아이파크몰</h3><span aria-hidden="true">+</span></div>
+    <div class="halls" role="group" aria-label="상영관 유형">
+      <button aria-pressed="true">전체</button><button aria-pressed="false">특별관</button>
+    </div>
+    <div aria-live="polite">
+      <div id="screen-slot" data-day="{{ show.starts_at.date() }}">
+        <div class="hall-name"><strong>IMAX관</strong><span>IMAX LASER 2D</span></div>
+        {# Only the database screening can be booked. Other times are sold-out demo slots. #}
+        {% set live = show.starts_at.strftime('%H:%M') %}
+        <div class="screen-times">
+          {% for start in (['07:00','10:05','13:10','16:15','22:25','25:30',live]|unique|sort) %}
+          {% set available = start == live and capacity.available %}
+          {% set end = start[:2]|int * 60 + start[3:]|int + 160 %}
+          {% if available %}
+          <a class="screen-time" data-hour="{{ start[:2] }}" href="{{ url_for('seats', sid=show.id) }}" aria-label="{{ start }} 좌석 선택, 잔여 {{ capacity.available }}석">
+          {% else %}
+          <div class="screen-time sold-out" data-hour="{{ start[:2] }}" aria-disabled="true">
+          {% endif %}
+            <div><strong>{{ start }}</strong>-{{ '%02d:%02d'|format(end // 60, end % 60) }}</div>
+            <div class="seat-count"><b>{{ capacity.available if available else 0 }}</b>/{{ capacity.total }}석{% if not available %} · 매진{% endif %}{% if start == '07:00' %} <span title="조조">☀</span>{% endif %}</div>
+          {% if available %}</a>{% else %}</div>{% endif %}
+          {% endfor %}
+        </div>
+      </div>
+      <p id="no-screens" hidden>예매 가능한 회차가 없습니다.</p>
     </div>
   </div>
 </section>
+<script src="/static/show.js?v=imax"></script>
 {% endblock %}

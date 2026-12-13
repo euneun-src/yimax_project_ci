@@ -1,6 +1,7 @@
 import json
 import os
 import secrets
+from datetime import timedelta
 from functools import wraps
 
 import pymysql
@@ -131,7 +132,21 @@ def show_info(sid):
 @app.get("/shows/<int:sid>")
 @login_required
 def show(sid):
-    return render_template("show.html", show=show_info(sid))
+    screening = show_info(sid)
+    with app.open_resource("movie_chart.json") as snapshot:
+        movies = json.load(snapshot)["movies"]
+    selected = next((i for i, movie in enumerate(movies)
+                     if movie.get("movie_id") == screening["movie_id"]), None)
+    if selected is None:
+        movies.insert(0, {"title": screening["title"]})
+        selected = 0
+    dates = [screening["starts_at"].date() + timedelta(days=n) for n in range(-6, 9)]
+    capacity = rows("""
+        SELECT COUNT(*) AS total, COUNT(*) - COUNT(r.id) AS available
+        FROM seats s LEFT JOIN reservations r ON r.seat_id=s.id AND r.show_id=%s
+    """, (sid,))[0]
+    return render_template("show.html", show=screening, movies=movies, selected=selected,
+                           dates=dates, capacity=capacity)
 
 
 def seat_page(sid, error=None):
