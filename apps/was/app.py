@@ -126,7 +126,15 @@ def mypage():
 
 def show_info(sid):
     result = rows("SELECT sh.*,m.title FROM shows sh JOIN movies m ON m.id=sh.movie_id WHERE sh.id=%s", (sid,))
-    return result[0] if result else abort(404)
+    if not result:
+        abort(404)
+    screening = result[0]
+    live = screening["starts_at"].strftime("%H:%M")
+    screening["times"] = []
+    for start in sorted({"07:00", "10:05", "13:10", "16:15", "22:25", "25:30", live}):
+        end = int(start[:2]) * 60 + int(start[3:]) + 160
+        screening["times"].append((start, f"{end // 60:02d}:{end % 60:02d}"))
+    return screening
 
 
 @app.get("/shows/<int:sid>")
@@ -141,17 +149,39 @@ def show(sid):
         movies.insert(0, {"title": screening["title"]})
         selected = 0
     dates = [screening["starts_at"].date() + timedelta(days=n) for n in range(-6, 9)]
-    capacity = rows("""
-        SELECT COUNT(*) AS total, COUNT(*) - COUNT(r.id) AS available
-        FROM seats s LEFT JOIN reservations r ON r.seat_id=s.id AND r.show_id=%s
-    """, (sid,))[0]
+    seats = auditorium(sid)
+    capacity = {"total": len(seats), "available": sum(not s["booked"] for s in seats)}
     return render_template("show.html", show=screening, movies=movies, selected=selected,
                            dates=dates, capacity=capacity)
 
 
+# A1-H2 on the old 10x10 demo grid remain valid for historical tickets only.
+ACTIVE_SEAT = "s.label NOT REGEXP '^[A-H][12]$'"
+WHEELCHAIR = {"A17", "A18", "A19", "A22", "A23", "A24"}
+
+
+def auditorium(sid):
+    seats = rows(f"""
+        SELECT s.id, s.label, r.id AS booked
+        FROM seats s LEFT JOIN reservations r ON r.seat_id=s.id AND r.show_id=%s
+        WHERE {ACTIVE_SEAT}
+        ORDER BY LEFT(s.label,1), CAST(SUBSTRING(s.label,2) AS UNSIGNED)
+    """, (sid,))
+    for seat in seats:
+        label = seat["label"]
+        n = int(label[1:])
+        seat["row"] = ord(label[0]) - ord("A") + 1
+        seat["column"] = n + sum(n > aisle for aisle in (2, 15, 30, 43))
+        seat["accessible"] = label in WHEELCHAIR
+    return seats
+
+
 def seat_page(sid, error=None):
-    seats = rows("SELECT s.*, r.id AS booked FROM seats s LEFT JOIN reservations r ON r.seat_id=s.id AND r.show_id=%s ORDER BY s.id", (sid,))
-    return render_template("seats.html", show=show_info(sid), seats=seats, error=error)
+    screening = show_info(sid)
+    seats = auditorium(sid)
+    return render_template("seats.html", show=screening, seats=seats, error=error,
+                           available=sum(not s["booked"] for s in seats),
+                           accessible=sum(s["accessible"] for s in seats))
 
 
 @app.get("/shows/<int:sid>/seats")
@@ -165,7 +195,7 @@ def seats(sid):
 def reserve(sid):
     show_info(sid)
     seat = request.form.get("seat", type=int)
-    if not seat or not rows("SELECT id FROM seats WHERE id=%s", (seat,)):
+    if not seat or not rows(f"SELECT s.id FROM seats s WHERE s.id=%s AND {ACTIVE_SEAT}", (seat,)):
         abort(400)
     try:
         with db().cursor() as c:

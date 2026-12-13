@@ -52,7 +52,7 @@ dialog { border-top: 5px solid var(--accent); }
 :root { --accent: #d62416; --line: #e9e9eb; }
 [hidden] { display: none !important; }
 body { background: #fff; color: #151515; }
-.rail { inset-inline-start: max(0px, calc((100vw - 1050px) / 2)); width: 204px; background: white; color: #181818; padding: 25px 12px; }
+.rail { inset-inline-start: max(0px, calc(50% - var(--stage-width) / 2 - 220px)); width: 204px; background: white; color: #181818; padding: 25px 12px; }
 .rail .logo { color: var(--accent); margin-left: 4px; }
 .logo span { color: var(--accent); }
 .rail nav { margin-top: 26px; }
@@ -60,11 +60,12 @@ body { background: #fff; color: #151515; }
 .rail nav span[aria-disabled] { color: #767676; }
 .rail [aria-current], .rail nav a:hover { color: var(--accent); background: #fff0ee; }
 .rail-end { border-color: var(--line); color: #666; margin-inline: 6px; }
-.workspace { width: 600px; margin-inline: auto; transform: translateX(-8px); }
+:root { --stage-width: min(750px, 100vw - 460px); }
+.workspace { width: var(--stage-width); margin-inline: auto; transform: translateX(-8px); }
 .mast, main, footer { width: 100%; padding-inline: 16px; }
 .mast { height: 50px; justify-content: flex-end; border: 0; }
 main { padding-top: 5px; }
-.right-rail { position: fixed; width: 221px; left: calc(50% + 304px); bottom: 30px; }
+.right-rail { position: fixed; width: 221px; left: calc(50% + var(--stage-width) / 2 + 2px); bottom: 30px; }
 .venue-card { display: flex; flex-direction: column; gap: 5px; height: min(37vh, 305px); padding: 22px 17px; background: linear-gradient(160deg,#000b,#0002),url('/static/dunes.jpg') center/cover; color: white; border-radius: 12px; }
 .venue-card strong { font-size: 20px; }
 .right-rail a { display: flex; justify-content: space-between; margin-top: 12px; padding: 17px; background: #f6f6f6; border-radius: 10px; font-weight: 700; font-size: 14px; }
@@ -112,9 +113,13 @@ main { padding-top: 5px; }
 .booking-actions button { display: block; width: 100%; }
 #review-step dl { display: grid; grid-template-columns: auto 1fr; gap: 12px 18px; }
 #review-step dd { margin: 0; }
-@media(max-width:1080px) { .right-rail { display: none; } }
-@media(min-width:651px) and (max-width:960px) { .rail { width: 143px; } .workspace { width: min(600px,calc(100% - 151px)); margin-left: max(151px,calc((100% - 600px)/2)); transform: none; } }
-@media(max-width:650px) { .rail { width: 100%; padding: 12px 16px; border-bottom: 1px solid var(--line); } .rail nav { margin-top: 8px; } .workspace { width: 100%; transform: none; } .lineup { gap: 10px; } .film-rank { font-size: 31px; } }
+@media(max-width:1180px) {
+  .right-rail { display:none; }
+  .rail { inset-inline-start:0; }
+  .workspace { width:min(720px, calc(100% - 220px)); margin-left:max(220px, calc((100% - 720px) / 2)); transform:none; }
+}
+@media(min-width:651px) and (max-width:960px) { .rail { width: 143px; } .workspace { width: min(720px,calc(100% - 151px)); margin-left: max(151px,calc((100% - 720px)/2)); transform: none; } }
+@media(max-width:650px) { .rail { width: 100%; padding: 12px 16px; border-bottom: 1px solid var(--line); } .rail nav { margin-top: 8px; } .workspace { width: 100%; margin-inline:0; transform: none; } .lineup { gap: 10px; } .film-rank { font-size: 31px; } }
 
 .program .program-title { padding-inline: 18px; }
 .program { margin-inline: -16px; }
@@ -123,7 +128,7 @@ main { padding-top: 5px; }
   overflow: hidden;
   padding: 5px 0 0;
   background: linear-gradient(white 50%, #f4f4f4);
-  --poster-width: clamp(150px, 42vw, 252px);
+  --poster-width: clamp(150px, 42vw, 260px);
 }
 .chart .lineup {
   display: flex;
@@ -264,7 +269,7 @@ button:disabled, .calendar button:disabled {
   overflow: auto;
   scrollbar-gutter: stable;
   padding: clamp(16px, 4vw, 28px);
-  border: 1px solid #ffffff26;
+  border: 0;
   border-radius: 18px;
   color: var(--surface-text);
   background: linear-gradient(145deg, #30262bee, #1c181dee);

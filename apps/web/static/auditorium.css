@@ -1,0 +1,74 @@
+.detail-page > .booking.admission { padding:0; background:#fff; color:#151515; container-type:inline-size; }
+.admission-hero {
+  color:white; padding:12px 16px 42px; line-height:1.8;
+  background:linear-gradient(#120c0880,#160e0733 45%,#150b07dd),url('https://cdn.cgv.co.kr/cgvpomsfilm/Movie/Thumbnail/Poster/030001/30001790/30001790_320.jpg') center 48%/cover, url('/static/dunes.jpg') center/cover;
+}
+.admission-hero .booking-top { margin-bottom:clamp(36px,10cqi,90px); }
+.admission-hero .booking-top a { font-size:34px; }
+.admission-hero h1 { margin:0 0 6px; font-size:clamp(17px,3.5cqi,23px); line-height:1.4; }
+.admission-hero .rating-icon { vertical-align:middle; background:#f4bd00; font-size:14px; }
+.admission-hero small { color:#e6e1dd; }
+.admission-sheet { position:relative; margin-top:-22px; background:white; border-radius:22px 22px 0 0; padding:18px 14px; }
+.admission-sheet h2 { font-size:19px; margin:0 0 18px; }
+.guest-line { display:flex; align-items:center; gap:6px; margin-bottom:6px; font-size:15px; }
+.guest-line span { margin-right:auto; }
+.admission button:disabled {
+  background:#f3f3f5; border:0; color:#898989; box-shadow:none; padding:0; opacity:1; font:inherit;
+}
+.guest-line button:disabled { width:36px; height:36px; border-radius:6px; }
+.guest-line button[aria-pressed=true] { background:#151515; color:white; }
+.time-strip { position:relative; display:flex; gap:9px; margin:30px -14px 18px; overflow-x:auto; scrollbar-width:none; }
+.time-strip button:disabled { flex:none; padding:10px 12px; font-size:13px; border-radius:12px; text-align:left; min-height:76px; }
+.time-strip strong { font-size:20px; }
+.time-strip small { display:block; font-size:12px; color:#707070; margin-top:4px; }
+.time-strip button[aria-pressed=true] { color:#ff5056; background:#ffe8e9; }
+.admission .seat-preview, .admission .seat-preview:enabled:hover {
+  display:block; width:100%; background:#121212; color:#fff; text-align:left; padding:16px 4%;
+  border-radius:12px; border:0; font:inherit; box-shadow:none; transform:none;
+}
+.choose-line { display:flex; align-items:center; justify-content:space-between; color:#ccc; font-size:14px; padding-bottom:16px;  }
+.choose-line b { padding:7px 13px; border-radius:6px; background:#fafafa; color:#121212; }
+.imax-screen { display:block; text-align:center; color:#999; font-size:12px; margin:24px auto 18px; }
+.imax-screen::after { content:""; display:block; width:36%; height:28px; margin:5px auto 0; border-radius:50%; border-top:2px solid #f27822; background:linear-gradient(#ff782124,transparent); }
+.imax-plan { display:grid; grid-template-columns:repeat(49,minmax(0,1fr)); grid-template-rows:repeat(16,1fr); gap:2px; }
+.seat-preview .imax-plan { margin:auto; width:95%; aspect-ratio:3.8; gap:clamp(.6px,.25cqi,2px); }
+.imax-plan i { background:#eee; border-radius:2px 2px 0 0; }
+.imax-plan .wheelchair, .seat-key i, .wheelchair input + span { background:#59b9fc; }
+.imax-plan i.taken,.place input:disabled + span { background:repeating-linear-gradient(135deg,#474747 0 5px,#333 5px 7px); color:#aaa; cursor:not-allowed; }
+.seat-key { display:block; padding-top:15px; margin-top:27px;  font-size:13px; }
+.seat-key::before,.seat-key i { content:""; display:inline-block; width:9px; height:9px; border-radius:1px; }
+.seat-key::before { background:white; margin-right:5px; }
+#map { width:min(1480px,98vw); max-height:95dvh; }
+#map:has(#review-step:not([hidden])) { width:min(540px,96vw); }
+#map .seat-step { padding:8px; }
+#map .imax-screen { margin:8px auto; }
+.plan-scroll { overflow:auto; max-height:52dvh; padding:4px 0 10px; }
+.plan-scroll .imax-plan { min-width:1370px; }
+.place { position:relative; cursor:pointer; }
+.place input { position:absolute; opacity:0; inset:0; width:100%; height:100%; margin:0; cursor:inherit; }
+.place span { display:grid; place-items:center; height:25px; border-radius:5px 5px 2px 2px; background:#efefef; color:#222; font-size:11px; font-weight:bold; }
+.place input:checked + span { background:#f04754; color:white; }
+.place input:focus-visible + span,.place input:enabled:hover + span { outline:2px solid #ff6974; outline-offset:-2px; }
+#map .legend { font-size:13px; text-align:center; }
+#map .legend span { color:#59b9fc; }
+#map .legend b { color:#fa6e7a; }
+@media (pointer:coarse) {
+  .plan-scroll .imax-plan { min-width:1764px; gap:4px; }
+  .place span { height:32px; }
+}
+
+.imax-notice {
+  margin-top:12px; padding:40px 18px 36px 30px; border-top:12px solid #f4f4f4;
+  background:#fff; color:#141414; font-size:clamp(14px,2.3cqi,16px);
+  line-height:1.48; letter-spacing:-.025em; overflow-wrap:anywhere;
+}
+.imax-notice h2 { display:flex; align-items:center; gap:5px; margin:0 0 0 -16px; font-size:1.04em; font-weight:850; }
+.imax-notice h2 span {
+  display:grid; place-items:center; width:16px; height:16px;
+  border-radius:50%; background:#242424; color:white; font:bold 12px/1 Arial,sans-serif;
+}
+.imax-notice h3 { margin:1.48em 0 0; font:inherit; }
+.imax-notice h3::before {
+  content:""; display:inline-block; width:.72em; height:.72em;
+  margin-right:.32em; border-radius:2px; background:currentColor;
+}

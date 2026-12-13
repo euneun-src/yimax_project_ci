@@ -39,3 +39,16 @@ map.querySelector("form").addEventListener("submit", (event) => {
   }
   confirmSeat.disabled = true;
 });
+
+const strip = document.querySelector(".time-strip");
+const liveTime = strip.querySelector('[aria-pressed="true"]');
+new ResizeObserver(() => {
+  strip.scrollLeft = liveTime.offsetLeft - (strip.clientWidth - liveTime.offsetWidth) / 2;
+}).observe(strip);
+
+const viewport = document.querySelector(".plan-scroll");
+map.addEventListener("toggle", () => {
+  if (map.open && !map.querySelector("input:checked")) {
+    viewport.scrollLeft = (viewport.scrollWidth - viewport.clientWidth) / 2;
+  }
+});

@@ -38,7 +38,7 @@ def main():
     clients = [login(name) for name in ("demo1", "demo2")]
     assert "듄" in request(clients[0], "/")[2]
     pages = [request(c, "/shows/1/seats")[2] for c in clients]
-    assert pages[0].count('name="seat"') == 100
+    assert pages[0].count('name="seat"') == 624
     seat = re.search(r'name="seat" value="(\d+)"\s+required', pages[0])[1]
     start = threading.Barrier(2)
 
@@ -56,7 +56,7 @@ def main():
     assert "새 좌석" in results[loser][2]
     assert request(clients[loser], urllib.parse.urlsplit(url).path)[0] == 404
     assert urllib.parse.urlsplit(url).path in request(clients[winner], "/me")[2]
-    print("PASS — two logins, 100 seats, one ticket, one conflict, owner-only history")
+    print("PASS — two logins, 624 seats, one ticket, one conflict, owner-only history")
 
 
 if __name__ == "__main__":

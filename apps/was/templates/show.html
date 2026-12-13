@@ -43,17 +43,15 @@
       <div id="screen-slot" data-day="{{ show.starts_at.date() }}">
         <div class="hall-name"><strong>IMAX관</strong><span>IMAX LASER 2D</span></div>
         {# Only the database screening can be booked. Other times are sold-out demo slots. #}
-        {% set live = show.starts_at.strftime('%H:%M') %}
         <div class="screen-times">
-          {% for start in (['07:00','10:05','13:10','16:15','22:25','25:30',live]|unique|sort) %}
-          {% set available = start == live and capacity.available %}
-          {% set end = start[:2]|int * 60 + start[3:]|int + 160 %}
+          {% for start, finish in show.times %}
+          {% set available = start == show.starts_at.strftime('%H:%M') and capacity.available %}
           {% if available %}
           <a class="screen-time" data-hour="{{ start[:2] }}" href="{{ url_for('seats', sid=show.id) }}" aria-label="{{ start }} 좌석 선택, 잔여 {{ capacity.available }}석">
           {% else %}
           <div class="screen-time sold-out" data-hour="{{ start[:2] }}" aria-disabled="true">
           {% endif %}
-            <div><strong>{{ start }}</strong>-{{ '%02d:%02d'|format(end // 60, end % 60) }}</div>
+            <div><strong>{{ start }}</strong>-{{ finish }}</div>
             <div class="seat-count"><b>{{ capacity.available if available else 0 }}</b>/{{ capacity.total }}석{% if not available %} · 매진{% endif %}{% if start == '07:00' %} <span title="조조">☀</span>{% endif %}</div>
           {% if available %}</a>{% else %}</div>{% endif %}
           {% endfor %}
