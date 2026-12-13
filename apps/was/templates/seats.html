@@ -23,7 +23,8 @@
     </div>
     <div id="review-step" hidden>
       <h2>예매 정보 확인</h2>
-      <dl><dt>영화</dt><dd>{{ show.title }}</dd><dt>상영 시간</dt><dd>{{show.starts_at.strftime('%Y.%m.%d %H:%M')}}</dd><dt>인원</dt><dd>일반 1명</dd><dt>좌석</dt><dd id="review-seat"></dd></dl>
+      <dl><dt>영화</dt><dd>{{ show.title }}</dd><dt>상영 시간</dt><dd>{{show.starts_at.strftime('%Y.%m.%d %H:%M')}}</dd><dt>인원</dt><dd>일반 1명</dd><dt>좌석</dt><dd id="review-seat"></dd>
+        <dt>결제금액</dt><dd>{% from "_ticket_info.html" import price %}{{ price }}</dd></dl>
       <button type="button" id="edit-seat">좌석 다시 선택</button>
     </div>
     <div class="booking-actions"><span id="seat-summary" aria-live="polite">일반 1명 · 좌석 미선택</span>

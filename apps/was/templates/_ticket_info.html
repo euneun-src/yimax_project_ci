@@ -1,0 +1,4 @@
+{% set price = "{:,}원".format(config.TICKET_PRICE) %}
+{% macro stamp(dt, seconds=false) -%}
+  {{ dt.strftime('%Y.%m.%d') }} ({{ '월화수목금토일'[dt.weekday()] }}) {{ dt.strftime('%H:%M:%S' if seconds else '%H:%M') }}
+{%- endmacro %}

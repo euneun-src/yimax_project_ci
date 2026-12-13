@@ -4,10 +4,11 @@ import secrets
 from functools import wraps
 
 import pymysql
-from flask import Flask, abort, g, redirect, render_template, request, session, url_for
+from flask import Flask, abort, flash, g, redirect, render_template, request, session, url_for
 from werkzeug.security import check_password_hash
 
 app = Flask(__name__, static_folder=None)
+app.config["TICKET_PRICE"] = 19000
 app.secret_key = os.getenv("SECRET_KEY")
 app.config["SHOW_DEMO_CREDENTIALS"] = os.getenv("SHOW_DEMO_CREDENTIALS") == "1"
 
@@ -86,9 +87,13 @@ def logout():
     return redirect(url_for("home"))
 
 
+# shows.starts_at is local Korean time. Use the same DB clock for display and cancellation.
+CAN_CANCEL = "sh.starts_at >= UTC_TIMESTAMP() + INTERVAL 9 HOUR + INTERVAL 20 MINUTE"
+
+
 def user_tickets(rid=None):
-    sql = """
-        SELECT r.id, m.id AS movie_id, m.title, s.label, sh.starts_at,
+    sql = f"""
+        SELECT r.id, m.id AS movie_id, m.title, s.label, sh.starts_at, {CAN_CANCEL} AS can_cancel,
                TIMESTAMPADD(SECOND, UNIX_TIMESTAMP(r.created_at), TIMESTAMP '1970-01-01 09:00:00') AS booked_kst
         FROM reservations r
         JOIN seats s ON s.id=r.seat_id
@@ -101,7 +106,12 @@ def user_tickets(rid=None):
         sql += " AND r.id=%s"
         args.append(rid)
     tickets = rows(sql + " ORDER BY r.id DESC", tuple(args))
+    if not tickets:
+        return []
+    with app.open_resource("movie_chart.json") as snapshot:
+        posters = {m["movie_id"]: m.get("poster") for m in json.load(snapshot)["movies"] if "movie_id" in m}
     for ticket in tickets:
+        ticket["poster"] = posters.get(ticket["movie_id"])
         ticket["number"] = f"{ticket['booked_kst']:%Y-%m%d-%H%M}-{ticket['id']:04d}"
     return tickets
 
@@ -110,9 +120,7 @@ def user_tickets(rid=None):
 @login_required
 def mypage():
     tickets = user_tickets()
-    with app.open_resource("movie_chart.json") as snapshot:
-        posters = {m["movie_id"]: m.get("poster") for m in json.load(snapshot)["movies"] if "movie_id" in m}
-    return render_template("me.html", tickets=tickets, posters=posters)
+    return render_template("me.html", tickets=tickets)
 
 
 def show_info(sid):
@@ -161,6 +169,24 @@ def reserve(sid):
 def ticket(rid):
     result = user_tickets(rid)
     return render_template("ticket.html", t=result[0]) if result else abort(404)
+
+
+@app.post("/tickets/<int:rid>/cancel")
+@login_required
+def cancel_ticket(rid):
+    with db().cursor() as cursor:
+        cursor.execute(f"""
+            DELETE r FROM reservations r
+            JOIN shows sh ON sh.id=r.show_id
+            WHERE r.id=%s AND r.user_id=%s AND {CAN_CANCEL}
+        """, (rid, session["uid"]))
+        cancelled = cursor.rowcount
+    if not cancelled:
+        if not user_tickets(rid):
+            abort(404)
+        flash("상영 20분 전까지만 온라인 취소가 가능합니다.", "cancel_error")
+        return redirect(url_for("ticket", rid=rid), code=303)
+    return redirect(url_for("mypage", _anchor="my-tickets"), code=303)
 
 
 @app.get("/health")

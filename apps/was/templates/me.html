@@ -15,9 +15,7 @@
       <h2>예매/결제내역 <em>{{ tickets|length }}건</em></h2>
       <a href="/#movies">영화 고르기 ↗</a>
     </div>
-    {% macro stamp(dt) -%}
-      {{ dt.strftime('%Y.%m.%d') }} ({{ '월화수목금토일'[dt.weekday()] }}) {{ dt.strftime('%H:%M') }}
-    {%- endmacro %}
+    {% from "_ticket_info.html" import stamp, price %}
     {% for t in tickets %}
     <article class="my-ticket">
       <a href="/tickets/{{ t.id }}">
@@ -34,15 +32,15 @@
           </div>
           <div class="pass-film">
             <div class="pass-art">
-              {% if posters.get(t.movie_id) %}
-              <img src="{{ posters[t.movie_id] }}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true">
+              {% if t.poster %}
+              <img src="{{ t.poster }}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true">
               {% endif %}
             </div>
             <div>
               <h3>{{ t.title }}</h3>
               <time datetime="{{ t.starts_at.isoformat() }}">{{ stamp(t.starts_at) }}</time>
               <div>용산아이파크몰 · 일반 1명</div>
-              <strong>15,000원</strong>
+              <strong>{{ price }}</strong>
             </div>
           </div>
           <div class="pass-booked">예매 일시 · {{ stamp(t.booked_kst) }}</div>

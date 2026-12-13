@@ -1,1 +1,77 @@
-{% extends 'base.html' %}{% block body %}<section class="panel narrow ticket"><small>YIMAX · MOBILE TICKET</small><h1>예매가 완료됐어요</h1><hr><h2>{{t.title}}</h2><p>용산아이파크몰 · IMAX</p><p>{{t.starts_at.strftime('%Y.%m.%d　%H:%M')}}</p><div class="stub"><b>{{t.label}} 좌석</b><span>일반 1명 · 예매번호 {{ t.number }}</span></div><a class="btn" href="/me">내 예매 보기 →</a></section>{% endblock %}
+{% extends 'base.html' %}
+{% from "_ticket_info.html" import stamp, price %}
+{% block title %}예매/결제내역{% endblock %}
+{% block body %}
+<section class="panel receipt">
+  <div class="receipt-nav">
+    <a href="{{ url_for('mypage', _anchor='my-tickets') }}" aria-label="내 예매 보기">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3 7 12l9 9"/></svg>
+    </a>
+    <a href="/" aria-label="홈">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 12 3l9 7v9q0 2-2 2H5q-2 0-2-2zM12 21v-6"/></svg>
+    </a>
+    <h1>예매/결제내역</h1>
+  </div>
+
+  <div class="receipt-card">
+    <strong>{{ stamp(t.booked_kst, true) }}</strong>
+    <div class="receipt-meta">용산아이파크몰<br>예매번호 {{ t.number }}</div>
+  </div>
+
+  <div class="receipt-card">
+    <h2>예매가 완료됐어요</h2>
+    <div class="receipt-movie">
+      <div class="receipt-art">
+        {% if t.poster %}<img src="{{ t.poster }}" alt="" referrerpolicy="no-referrer" onerror="this.hidden=true">{% endif %}
+      </div>
+      <div>
+        <h3>{{ t.title }} (IMAX)</h3>
+        <time datetime="{{ t.starts_at.isoformat() }}">{{ stamp(t.starts_at) }}</time>
+        <div>IMAX관　|　{{ t.label }} 좌석</div>
+        <span>일반 1명</span>
+        <strong>{{ price }}</strong>
+      </div>
+    </div>
+  </div>
+
+  <details class="receipt-card">
+    <summary>결제금액<b>{{ price }}</b></summary>
+    <div class="receipt-row">일반 1명 <strong>{{ price }}</strong></div>
+  </details>
+  <div class="receipt-card">
+    <h2>결제정보<b>{{ price }}</b></h2>
+    <div class="receipt-meta">
+      <div class="receipt-row">데모 결제 <strong>{{ price }}</strong></div>
+      실제 결제는 이루어지지 않았습니다.
+    </div>
+  </div>
+  <div class="receipt-card receipt-guide">
+    <details open>
+      <summary>취소/환불 안내</summary>
+      <ul>
+        <li>모바일을 통해 취소하실 경우 상영시간 20분 전까지 취소 가능하며, 현장에서 취소하실 경우 상영시간 이전까지 취소하실 수 있으며 상영시간 이후 취소/환불/결제 수단 변경은 불가합니다.</li>
+        <li>부분 취소는 불가합니다.</li>
+        <li>예) 영화 예매만 온라인으로 4장을 예매한 경우 4장 모두 취소만 가능. 영화 예매와 매점상품을 같이 결제한 경우 영화 예매만 취소하는 것은 불가하며 영화 예매 취소 시 구매한 매점 상품도 같이 결제 취소됨)</li>
+        <li>현장에서 온라인 예매한 티켓 발권시 온라인에서 예매 취소가 불가합니다.</li>
+      </ul>
+    </details>
+    <details>
+      <summary>미성년자 권리보호 안내</summary>
+      <p>이 화면은 예매 체험용입니다. 보호자나 본인의 결제 정보를 입력할 필요가 없습니다.</p>
+    </details>
+    <details>
+      <summary>분쟁 해결</summary>
+      <p>예매 정보가 다르게 표시된다면 예매번호와 좌석을 확인해 주세요. 데모에서는 별도 분쟁 접수 기능을 제공하지 않습니다.</p>
+    </details>
+  </div>
+  <form class="receipt-cancel" method="post" action="{{ url_for('cancel_ticket', rid=t.id) }}"
+        onsubmit="return confirm('예매를 취소하시겠어요? 취소한 좌석은 다른 사람이 예매할 수 있어요.')">
+    <input type="hidden" name="token" value="{{ token }}">
+    <button type="submit" {% if not t.can_cancel %}disabled{% endif %}>예매 취소</button>
+    {% set errors = get_flashed_messages(category_filter=['cancel_error']) %}
+    {% if not t.can_cancel or errors %}
+      <p role="alert">{{ errors|first|default('상영 20분 전까지만 온라인 취소가 가능합니다.') }}</p>
+    {% endif %}
+  </form>
+</section>
+{% endblock %}
