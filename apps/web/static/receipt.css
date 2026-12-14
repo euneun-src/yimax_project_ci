@@ -51,3 +51,7 @@
 .receipt-cancel button:enabled:hover { background:#b72135; color:white; }
 .receipt-cancel button:disabled { opacity:.5; cursor:not-allowed; }
 .receipt-cancel p { text-align:center; }
+.receipt .receipt-home {
+  display:block; width:100%; margin-top:10px; padding:14px; border-radius:28px;
+  text-align:center; font-size:16px; font-weight:700;
+}
