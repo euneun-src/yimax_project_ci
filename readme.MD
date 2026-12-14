@@ -757,7 +757,7 @@ chmod +x ./project.sh
    - pod 확인
    ```
       # 특정 네임스페이스 안에 존재하는 파드 조회
-      kubectl get pods -n ai-cp2-15
+      kubectl get pods -n ai-cp2-03
       ---
       NAME                   READY   STATUS    RESTARTS   AGE
       was-544dfdcd6-c9vrk    1/1     Running   0          5h26m
@@ -765,7 +765,7 @@ chmod +x ./project.sh
    ```
    - Ingress, ALB 주소 획득
    ```
-      kubectl get ingress -n ai-cp2-15
+      kubectl get ingress -n ai-cp2-03
       ---
       NAME         CLASS   HOSTS   ADDRESS         PORTS   AGE
       public-alb   alb     *       k8s-aicp215-publical-920951631b-200278290.ap-northeast-2.elb.amazonaws.com   80      5h31m
@@ -826,7 +826,7 @@ chmod +x ./project.sh
                ```                  
                   Name    pat
                   Type        git
-                  Project     ai-cp2-15
+                  Project     ai-cp2-03
                   Repository URL https://github.com/edu2ucoc/yimax_project_cd.git
                   Username    edu2ucoc
                   Password    새로 발급받은 github_pat_... 전체 문자열
