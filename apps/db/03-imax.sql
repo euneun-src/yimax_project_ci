@@ -1,4 +1,5 @@
--- Yongsan IMAX: 624 seats. Keep IDs stable across local database rebuilds.
+# IMAX 624석 생성
+
 INSERT INTO seats (id, label)
 WITH RECURSIVE
   letters AS (SELECT 0 AS idx UNION ALL SELECT idx+1 FROM letters WHERE idx<15),

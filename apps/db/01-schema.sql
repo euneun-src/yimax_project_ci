@@ -1,3 +1,5 @@
+# 테이블 생성 및 제약조건 설정
+
 CREATE TABLE users (id INT PRIMARY KEY, username VARCHAR(40) NOT NULL UNIQUE, password_hash VARCHAR(255) NOT NULL);
 CREATE TABLE movies (id INT PRIMARY KEY, title VARCHAR(80) NOT NULL);
 CREATE TABLE shows (id INT PRIMARY KEY, movie_id INT NOT NULL, starts_at DATETIME NOT NULL, FOREIGN KEY(movie_id) REFERENCES movies(id));

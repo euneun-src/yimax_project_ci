@@ -1,3 +1,5 @@
+# 시연용 회원, 영화, 상영 회차 생성
+
 SET NAMES utf8mb4;
 INSERT INTO users VALUES (1,'demo1','pbkdf2:sha256:600000$bf43a6cefea98519127a6c2d$bff5380f1196c3589dd3102196e11534a120540cc919c59fe61e2ab1282f06a4');
 INSERT INTO users VALUES (2,'demo2','pbkdf2:sha256:600000$53c0bbbad612469d124e62ec$a3f1246f0b37f75cc9faa68e59264b1d1122325f581c601b9bb8b6b9b5b8a135');

@@ -1,4 +1,5 @@
--- Local demo only. The placeholder owns occupied seats and cannot sign in.
+# 더미 계정 및 예매 584건 생성
+
 INSERT INTO users (id, username, password_hash)
 SELECT -1, 'imax_demo_occupancy', '!'
 WHERE NOT EXISTS (SELECT 1 FROM users WHERE id=-1 AND username='imax_demo_occupancy');
