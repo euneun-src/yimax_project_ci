@@ -56,15 +56,25 @@ nextSeat.onclick = () => {
   });
 };
 
+const payment = document.querySelector("#payment-review");
+const submitPayment = document.querySelector("#payment-submit");
+document.querySelector("#confirm").onclick = () => {
+  if (map.open || !selected?.checked) return;
+  document.querySelector("#payment-seat").textContent = badge.textContent;
+  payment.showModal();
+};
+document.querySelector("#payment-back").onclick = () => payment.close();
+
 checkout.addEventListener("submit", event => {
-  if (map.open || !selected || !selected.checked) {
+  if (!payment.open || event.submitter !== submitPayment || submitPayment.disabled || !selected?.checked) {
     event.preventDefault();
     return;
   }
-  document.querySelector("#confirm").disabled = true;
+  submitPayment.disabled = true;
 });
 window.addEventListener("pageshow", () => {
-  document.querySelector("#confirm").disabled = false;
+  if (payment.open) payment.close();
+  submitPayment.disabled = false;
   restoreSelection();
 });
 

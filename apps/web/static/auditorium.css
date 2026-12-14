@@ -84,3 +84,16 @@
 #checkout button { width:100%; border:0; border-radius:10px; background:#ff5255; color:white; padding:15px; font-size:18px; font-weight:600; }
 #checkout button:enabled:hover { background:#e83b42; }
 #checkout button:disabled { opacity:.6; }
+
+#payment-review { width:min(390px,92vw); padding:24px; color:#201b1d; background:#fff; }
+#payment-review::backdrop { background:#09070bc2; }
+#payment-review h2 { margin:0 0 20px; font-size:22px; }
+#payment-review p { margin:5px 0 18px; color:#615b60; font-size:14px; }
+#payment-seat, .payment-total strong { color:#ce2536; }
+.payment-total { display:flex; justify-content:space-between; align-items:center; border-top:1px solid #eee; padding:14px 0 6px; }
+.payment-total strong { font-size:20px; }
+#payment-review small { color:#726c70; }
+.payment-actions { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:22px; }
+.payment-actions button { border:0; border-radius:12px; padding:13px 4px; font-weight:700; }
+#payment-back { color:#363036; background:#f1eff1; }
+#payment-submit { color:white; background:#db3042; }

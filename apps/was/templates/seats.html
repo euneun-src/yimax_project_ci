@@ -79,9 +79,19 @@
   <form id="checkout" method="post" action="{{ url_for('reserve', sid=show.id) }}" hidden>
     <input type="hidden" name="token" value="{{ token }}">
     {% from "_ticket_info.html" import price %}
-    <button type="submit" id="confirm"><strong>{{ price }}</strong> 결제하기</button>
+    <button type="button" id="confirm" aria-haspopup="dialog"><strong>{{ price }}</strong> 결제하기</button>
   </form>
 </section>
+<dialog id="payment-review" aria-labelledby="payment-title">
+  <h2 id="payment-title">예매를 확정할까요?</h2>
+  <strong>{{ show.title }} (IMAX LASER 2D)</strong>
+  <p>용산아이파크몰 IMAX관<br>{{ show.starts_at.strftime('%Y.%m.%d %H:%M') }} · 일반 1명 · <b id="payment-seat"></b></p>
+  <div class="payment-total">결제금액 <strong>{{ price }}</strong></div>
+  <div class="payment-actions">
+    <button type="button" id="payment-back" autofocus>돌아가기</button>
+    <button type="submit" form="checkout" id="payment-submit">예매 확정</button>
+  </div>
+</dialog>
 <dialog id="map" aria-labelledby="map-title" {% if error %}data-reopen{% endif %}>
   <div class="seat-picker">
     <div class="heading"><h2 id="map-title">용산아이파크몰 IMAX</h2><button type="button" id="close" aria-label="좌석도 닫기">×</button></div>
@@ -96,5 +106,5 @@
     </div>
   </div>
 </dialog>
-<script src="/static/seats.js?v=checkout-scroll"></script>
+<script src="/static/seats.js?v=payment-review"></script>
 {% endblock %}
