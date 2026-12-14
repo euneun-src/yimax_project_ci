@@ -1,9 +1,9 @@
 {
-  "as_of": "2026-12-12",
+  "as_of": "2026-12-14",
   "movies": [
     {
       "title": "어벤져스-둠스데이",
-      "rate": "61.3",
+      "rate": "68.4",
       "release_date": "2026-12-16",
       "poster": "https://cdn.cgv.co.kr/cgvpomsfilm/Movie/Thumbnail/Poster/030001/30001943/30001943_320.jpg",
       "rating": "12세 관람가",
@@ -11,7 +11,7 @@
     },
     {
       "title": "듄-파트 3",
-      "rate": "27.4",
+      "rate": "27.9",
       "release_date": "2026-12-16",
       "poster": "https://cdn.cgv.co.kr/cgvpomsfilm/Movie/Thumbnail/Poster/030001/30001790/30001790_320.jpg",
       "movie_id": 1,
@@ -19,84 +19,44 @@
       "audience": null
     },
     {
-      "title": "극장판 짱구는 못말려-기기괴괴! 나의 요괴 바캉스",
-      "rate": "1.8",
-      "release_date": null,
-      "poster": "https://cdn.cgv.co.kr/cgvpomsfilm/Movie/Thumbnail/Poster/030001/30001948/30001948_320.jpg",
-      "rating": "전체 관람가",
-      "audience": "25.3만"
-    },
-    {
-      "title": "폭설",
-      "rate": "1.3",
-      "release_date": null,
-      "poster": "https://cdn.cgv.co.kr/cgvpomsfilm/Movie/Thumbnail/Poster/030001/30001643/30001643_320.jpg",
-      "rating": "15세 관람가",
-      "audience": "122.5만"
-    },
-    {
       "title": "임영웅│아임 히어로 더 스타디움 2",
-      "rate": "1.1",
+      "rate": "0.6",
       "release_date": null,
       "poster": "https://cdn.cgv.co.kr/cgvpomsfilm/Movie/Thumbnail/Poster/030001/30001783/30001783_320.jpg",
       "rating": "전체 관람가",
-      "audience": "12.6만"
+      "audience": "13.6만"
     },
     {
       "title": "듄-파트 2 특별판",
-      "rate": "1",
+      "rate": "0.3",
       "release_date": null,
       "poster": "https://cdn.cgv.co.kr/cgvpomsfilm/Movie/Thumbnail/Poster/030001/30001992/30001992_320.jpg",
       "rating": "12세 관람가",
-      "audience": "3.6만"
+      "audience": "4.5만"
     },
     {
-      "title": "극장판 치이카와-인어 섬의 비밀",
-      "rate": "0.8",
+      "title": "극장판 짱구는 못말려-기기괴괴! 나의 요괴 바캉스",
+      "rate": "0.3",
       "release_date": null,
-      "poster": "https://cdn.cgv.co.kr/cgvpomsfilm/Movie/Thumbnail/Poster/030001/30001367/30001367_320.jpg",
+      "poster": "https://cdn.cgv.co.kr/cgvpomsfilm/Movie/Thumbnail/Poster/030001/30001948/30001948_320.jpg",
       "rating": "전체 관람가",
-      "audience": "325만"
-    },
-    {
-      "title": "아기상어 크리스마스 스페셜-산타 선발 대회",
-      "rate": "0.7",
-      "release_date": null,
-      "poster": "https://cdn.cgv.co.kr/cgvpomsfilm/Movie/Thumbnail/Poster/030001/30001771/30001771_320.jpg",
-      "rating": "전체 관람가",
-      "audience": "4.3만"
+      "audience": "34.3만"
     },
     {
       "title": "유 캔 씨 에브리씽",
-      "rate": "0.7",
+      "rate": "0.3",
       "release_date": null,
       "poster": "https://cdn.cgv.co.kr/cgvpomsfilm/Movie/Thumbnail/Poster/030001/30001847/30001847_320.jpg",
       "rating": "15세 관람가",
-      "audience": "2.2만"
+      "audience": "4.9만"
     },
     {
-      "title": "오늘 밤, 세계에서 이 사랑이 사라진다 해도",
-      "rate": "0.6",
+      "title": "폭설",
+      "rate": "0.2",
       "release_date": null,
-      "poster": "https://cdn.cgv.co.kr/cgvpomsfilm/Movie/Thumbnail/Poster/000086/86503/86503_320.jpg",
-      "rating": "12세 관람가",
-      "audience": "129.6만"
-    },
-    {
-      "title": "헥스-마녀왕국",
-      "rate": "0.6",
-      "release_date": null,
-      "poster": "https://cdn.cgv.co.kr/cgvpomsfilm/Movie/Thumbnail/Poster/030001/30001452/30001452_320.jpg",
-      "rating": "전체 관람가",
-      "audience": "31만"
-    },
-    {
-      "title": "프로젝트 헤일메리",
-      "rate": "0.3",
-      "release_date": null,
-      "poster": "https://cdn.cgv.co.kr/cgvpomsfilm/Movie/Thumbnail/Poster/030000/30000994/30000994_320.jpg",
-      "rating": "12세 관람가",
-      "audience": "293만"
+      "poster": "https://cdn.cgv.co.kr/cgvpomsfilm/Movie/Thumbnail/Poster/030001/30001643/30001643_320.jpg",
+      "rating": "15세 관람가",
+      "audience": "130.8만"
     },
     {
       "title": "BTS WORLD TOUR ‘ARIRANG’ IN JAKARTA- LIVE VIEWING",
@@ -107,20 +67,12 @@
       "audience": null
     },
     {
-      "title": "클리프 부스의 더 뻔뻔한 모험",
+      "title": "오늘 밤, 세계에서 이 사랑이 사라진다 해도",
       "rate": "0.2",
       "release_date": null,
-      "poster": "https://cdn.cgv.co.kr/cgvpomsfilm/Movie/Thumbnail/Poster/030001/30001987/30001987_320.jpg",
-      "rating": "청소년 관람불가",
-      "audience": "3,380"
-    },
-    {
-      "title": "블루 자이언트",
-      "rate": "0.2",
-      "release_date": null,
-      "poster": "https://cdn.cgv.co.kr/cgvpomsfilm/Movie/Thumbnail/Poster/000087/87298/87298_320.jpg",
+      "poster": "https://cdn.cgv.co.kr/cgvpomsfilm/Movie/Thumbnail/Poster/000086/86503/86503_320.jpg",
       "rating": "12세 관람가",
-      "audience": "13.9만"
+      "audience": "132.2만"
     },
     {
       "title": "(라이브뷰잉)Project SEKAI COLORFUL LIVE 6th - Crossing - Live Viewing Kobe",
@@ -131,28 +83,12 @@
       "audience": null
     },
     {
-      "title": "오디세이",
+      "title": "극장판 치이카와-인어 섬의 비밀",
       "rate": "0.1",
       "release_date": null,
-      "poster": "https://cdn.cgv.co.kr/cgvpomsfilm/Movie/Thumbnail/Poster/030001/30001323/30001323_320.jpg",
-      "rating": "15세 관람가",
-      "audience": "1,237.7만"
-    },
-    {
-      "title": "인사이드 르윈",
-      "rate": "0.1",
-      "release_date": null,
-      "poster": "https://cdn.cgv.co.kr/cgvpomsfilm/Movie/Thumbnail/Poster/000077/77390/77390_320.jpg",
-      "rating": "15세 관람가",
-      "audience": "11.6만"
-    },
-    {
-      "title": "극장판 진격의 거인-자유의 날개",
-      "rate": "0.1",
-      "release_date": null,
-      "poster": "https://cdn.cgv.co.kr/cgvpomsfilm/Movie/Thumbnail/Poster/000078/78656/78656_320.jpg",
-      "rating": "15세 관람가",
-      "audience": "3.7만"
+      "poster": "https://cdn.cgv.co.kr/cgvpomsfilm/Movie/Thumbnail/Poster/030001/30001367/30001367_320.jpg",
+      "rating": "전체 관람가",
+      "audience": "328.9만"
     },
     {
       "title": "러브레터",
@@ -163,36 +99,12 @@
       "audience": "26만"
     },
     {
-      "title": "슬픈 열대",
+      "title": "프로젝트 헤일메리",
       "rate": "0.1",
       "release_date": null,
-      "poster": "https://cdn.cgv.co.kr/cgvpomsfilm/Movie/Thumbnail/Poster/030001/30001811/30001811_320.jpg",
-      "rating": "청소년 관람불가",
-      "audience": "21.4만"
-    },
-    {
-      "title": "헝거게임 50번째 추첨의 날",
-      "rate": "0.1",
-      "release_date": null,
-      "poster": "https://cdn.cgv.co.kr/cgvpomsfilm/Movie/Thumbnail/Poster/030001/30001551/30001551_320.jpg",
-      "rating": "15세 관람가",
-      "audience": "19.9만"
-    },
-    {
-      "title": "행잉록에서의 소풍-디렉터스 컷",
-      "rate": "0.1",
-      "release_date": null,
-      "poster": "https://cdn.cgv.co.kr/cgvpomsfilm/Movie/Thumbnail/Poster/030001/30001951/30001951_320.jpg",
+      "poster": "https://cdn.cgv.co.kr/cgvpomsfilm/Movie/Thumbnail/Poster/030000/30000994/30000994_320.jpg",
       "rating": "12세 관람가",
-      "audience": "3,782"
-    },
-    {
-      "title": "베를린 천사의 시",
-      "rate": "0.1",
-      "release_date": null,
-      "poster": "https://cdn.cgv.co.kr/cgvpomsfilm/Movie/Thumbnail/Poster/030001/30001956/30001956_320.jpg",
-      "rating": "12세 관람가",
-      "audience": "5,027"
+      "audience": "293.3만"
     },
     {
       "title": "파더랜드",
@@ -203,45 +115,133 @@
       "audience": null
     },
     {
-      "title": "머지않아, 이별입니다",
+      "title": "클리프 부스의 더 뻔뻔한 모험",
       "rate": "0.1",
       "release_date": null,
-      "poster": "https://cdn.cgv.co.kr/cgvpomsfilm/Movie/Thumbnail/Poster/030001/30001810/30001810_320.jpg",
-      "rating": "12세 관람가",
-      "audience": "2.9만"
+      "poster": "https://cdn.cgv.co.kr/cgvpomsfilm/Movie/Thumbnail/Poster/030001/30001987/30001987_320.jpg",
+      "rating": "청소년 관람불가",
+      "audience": "5,703"
     },
     {
-      "title": "지드래곤 인 시네마 [위버맨쉬]",
+      "title": "행잉록에서의 소풍-디렉터스 컷",
       "rate": "0.1",
       "release_date": null,
-      "poster": "https://cdn.cgv.co.kr/cgvpomsfilm/Movie/Thumbnail/Poster/030000/30000418/30000418_320.jpg",
+      "poster": "https://cdn.cgv.co.kr/cgvpomsfilm/Movie/Thumbnail/Poster/030001/30001951/30001951_320.jpg",
       "rating": "12세 관람가",
-      "audience": "2.4만"
+      "audience": "4,454"
+    },
+    {
+      "title": "블루 자이언트",
+      "rate": "0.1",
+      "release_date": null,
+      "poster": "https://cdn.cgv.co.kr/cgvpomsfilm/Movie/Thumbnail/Poster/000087/87298/87298_320.jpg",
+      "rating": "12세 관람가",
+      "audience": "14.2만"
+    },
+    {
+      "title": "아기상어 크리스마스 스페셜-산타 선발 대회",
+      "rate": "0.1",
+      "release_date": null,
+      "poster": "https://cdn.cgv.co.kr/cgvpomsfilm/Movie/Thumbnail/Poster/030001/30001771/30001771_320.jpg",
+      "rating": "전체 관람가",
+      "audience": "6.3만"
+    },
+    {
+      "title": "오디세이",
+      "rate": "0.1",
+      "release_date": null,
+      "poster": "https://cdn.cgv.co.kr/cgvpomsfilm/Movie/Thumbnail/Poster/030001/30001323/30001323_320.jpg",
+      "rating": "15세 관람가",
+      "audience": "1,238.1만"
     },
     {
       "title": "2026-2027 &TEAM CONCERT TOUR 'Mark on You' Live Viewing",
-      "rate": "0",
+      "rate": "0.0",
       "release_date": "2026-12-19",
       "poster": "https://cdn.cgv.co.kr/cgvpomsfilm/Movie/Thumbnail/Poster/030001/30001980/30001980_320.jpg",
       "rating": "전체 관람가",
       "audience": null
     },
     {
-      "title": "스파이더맨-브랜드 뉴 데이",
-      "rate": "0",
-      "release_date": null,
-      "poster": "https://cdn.cgv.co.kr/cgvpomsfilm/Movie/Thumbnail/Poster/030001/30001192/30001192_320.jpg",
+      "title": "마우스",
+      "rate": "0.0",
+      "release_date": "2026-12-16",
+      "poster": "https://cdn.cgv.co.kr/cgvpomsfilm/Movie/Thumbnail/Poster/030001/30001960/30001960_320.jpg",
       "rating": "12세 관람가",
-      "audience": "905.8만"
+      "audience": null
+    },
+    {
+      "title": "베를린 천사의 시",
+      "rate": "0.0",
+      "release_date": null,
+      "poster": "https://cdn.cgv.co.kr/cgvpomsfilm/Movie/Thumbnail/Poster/030001/30001956/30001956_320.jpg",
+      "rating": "12세 관람가",
+      "audience": "6,516"
     },
     {
       "title": "아마자라시 라이브 인 시네마 — Music bears Life —",
-      "rate": "0",
+      "rate": "0.0",
       "release_date": "2027-01-09",
       "rating": "전체 관람가",
       "audience": null,
       "poster": "https://cdn.cgv.co.kr/cgvpomsfilm/Movie/Thumbnail/Poster/030001/30001996/30001996_320.jpg"
+    },
+    {
+      "title": "인사이드 르윈",
+      "rate": "0.0",
+      "release_date": null,
+      "poster": "https://cdn.cgv.co.kr/cgvpomsfilm/Movie/Thumbnail/Poster/000077/77390/77390_320.jpg",
+      "rating": "15세 관람가",
+      "audience": "11.7만"
+    },
+    {
+      "title": "헥스-마녀왕국",
+      "rate": "0.0",
+      "release_date": null,
+      "poster": "https://cdn.cgv.co.kr/cgvpomsfilm/Movie/Thumbnail/Poster/030001/30001452/30001452_320.jpg",
+      "rating": "전체 관람가",
+      "audience": "34만"
+    },
+    {
+      "title": "슬픈 열대",
+      "rate": "0.0",
+      "release_date": null,
+      "poster": "https://cdn.cgv.co.kr/cgvpomsfilm/Movie/Thumbnail/Poster/030001/30001811/30001811_320.jpg",
+      "rating": "청소년 관람불가",
+      "audience": "22만"
+    },
+    {
+      "title": "헝거게임 50번째 추첨의 날",
+      "rate": "0.0",
+      "release_date": null,
+      "poster": "https://cdn.cgv.co.kr/cgvpomsfilm/Movie/Thumbnail/Poster/030001/30001551/30001551_320.jpg",
+      "rating": "15세 관람가",
+      "audience": "20.6만"
+    },
+    {
+      "title": "극장판 진격의 거인-자유의 날개",
+      "rate": "0.0",
+      "release_date": null,
+      "poster": "https://cdn.cgv.co.kr/cgvpomsfilm/Movie/Thumbnail/Poster/000078/78656/78656_320.jpg",
+      "rating": "15세 관람가",
+      "audience": "3.9만"
+    },
+    {
+      "title": "머지않아, 이별입니다",
+      "rate": "0.0",
+      "release_date": null,
+      "poster": "https://cdn.cgv.co.kr/cgvpomsfilm/Movie/Thumbnail/Poster/030001/30001810/30001810_320.jpg",
+      "rating": "12세 관람가",
+      "audience": "3.2만"
+    },
+    {
+      "title": "멀고도 가까운",
+      "rate": "0.0",
+      "release_date": null,
+      "poster": "https://cdn.cgv.co.kr/cgvpomsfilm/Movie/Thumbnail/Poster/030001/30001999/30001999_320.jpg",
+      "rating": "15세 관람가",
+      "audience": "611"
     }
   ],
-  "collected_at": "2026-12-12T18:23:51+09:00"
+  "collected_at": "2026-12-14T08:56:16+09:00"
 }
