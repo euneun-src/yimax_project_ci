@@ -9,7 +9,7 @@ from flask import Flask, abort, flash, g, redirect, render_template, request, se
 from werkzeug.security import check_password_hash
 
 app = Flask(__name__, static_folder=None)
-app.config["TICKET_PRICE"] = 19000
+app.config["TICKET_PRICE"] = 20000
 app.secret_key = os.getenv("SECRET_KEY")
 app.config["SHOW_DEMO_CREDENTIALS"] = os.getenv("SHOW_DEMO_CREDENTIALS") == "1"
 

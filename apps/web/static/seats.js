@@ -1,43 +1,71 @@
 const map = document.querySelector("#map");
 const nextSeat = document.querySelector("#next-seat");
-const confirmSeat = document.querySelector("#confirm");
-const seatStep = document.querySelector("#seat-step");
-const reviewStep = document.querySelector("#review-step");
+const checkout = document.querySelector("#checkout");
+const preview = document.querySelector("#expand");
+const summary = document.querySelector("#seat-summary");
+const badge = document.querySelector("#selected-place");
+let selected = null;
 
-document.querySelector("#expand").onclick = () => map.showModal();
+function updateSummary(input) {
+  nextSeat.disabled = !input;
+  summary.textContent = "일반 1명 · " + (input ? input.nextElementSibling.textContent : "좌석 미선택");
+}
+
+preview.onclick = () => {
+  map.showModal();
+  if (selected) selected.focus();
+};
 document.querySelector("#close").onclick = () => map.close();
-if (map.hasAttribute("data-reopen")) map.showModal();
-
-map.addEventListener("change", (event) => {
-  if (event.target.name !== "seat") return;
-  const label = event.target.nextElementSibling.textContent;
-  nextSeat.disabled = false;
-  document.querySelector("#review-seat").textContent = label;
-  document.querySelector("#seat-summary").textContent = "일반 1명 · " + label;
+map.addEventListener("change", event => {
+  if (event.target.name === "seat") updateSummary(event.target);
 });
 
+// Closing without completing an edit must not change the seat submitted for payment.
+function restoreSelection() {
+  const draft = map.querySelector("input:checked");
+  if (draft) draft.checked = false;
+  if (selected) selected.checked = true;
+  updateSummary(selected);
+}
+map.addEventListener("close", restoreSelection);
+
 nextSeat.onclick = () => {
-  seatStep.hidden = true;
-  nextSeat.hidden = true;
-  reviewStep.hidden = false;
-  confirmSeat.hidden = false;
-  confirmSeat.focus();
+  const draft = map.querySelector("input:checked");
+  if (!draft) return;
+  selected = draft;
+  const label = selected.nextElementSibling.textContent;
+  map.close();
+  document.querySelector("#admission-options").hidden = true;
+  document.querySelector("#guest-review").hidden = false;
+  document.querySelector("#seat-prompt").textContent = "선택하신 좌석 정보입니다.";
+  document.querySelector("#seat-action").textContent = "변경";
+  preview.setAttribute("aria-label", label + " 좌석 변경");
+  badge.textContent = label;
+  badge.hidden = false;
+  preview.querySelector(".chosen")?.classList.remove("chosen");
+  preview.querySelector('[data-place="' + selected.value + '"]').classList.add("chosen");
+  checkout.hidden = false;
+  const page = document.querySelector(".admission");
+  page.classList.add("reviewing");
+  requestAnimationFrame(() => {
+    document.querySelector("#confirm").focus({preventScroll:true});
+    page.scrollTo({
+      top: page.scrollHeight,
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth"
+    });
+  });
 };
 
-document.querySelector("#edit-seat").onclick = () => {
-  reviewStep.hidden = true;
-  confirmSeat.hidden = true;
-  seatStep.hidden = false;
-  nextSeat.hidden = false;
-  map.querySelector('input[name="seat"]:checked').focus();
-};
-
-map.querySelector("form").addEventListener("submit", (event) => {
-  if (confirmSeat.hidden) {
+checkout.addEventListener("submit", event => {
+  if (map.open || !selected || !selected.checked) {
     event.preventDefault();
     return;
   }
-  confirmSeat.disabled = true;
+  document.querySelector("#confirm").disabled = true;
+});
+window.addEventListener("pageshow", () => {
+  document.querySelector("#confirm").disabled = false;
+  restoreSelection();
 });
 
 const strip = document.querySelector(".time-strip");
@@ -52,3 +80,5 @@ map.addEventListener("toggle", () => {
     viewport.scrollLeft = (viewport.scrollWidth - viewport.clientWidth) / 2;
   }
 });
+
+if (map.hasAttribute("data-reopen")) map.showModal();

@@ -39,7 +39,6 @@
 .seat-key::before,.seat-key i { content:""; display:inline-block; width:9px; height:9px; border-radius:1px; }
 .seat-key::before { background:white; margin-right:5px; }
 #map { width:min(1480px,98vw); max-height:95dvh; }
-#map:has(#review-step:not([hidden])) { width:min(540px,96vw); }
 #map .seat-step { padding:8px; }
 #map .imax-screen { margin:8px auto; }
 .plan-scroll { overflow:auto; max-height:52dvh; padding:4px 0 10px; }
@@ -72,3 +71,16 @@
   content:""; display:inline-block; width:.72em; height:.72em;
   margin-right:.32em; border-radius:2px; background:currentColor;
 }
+
+.reviewing .admission-hero { background:linear-gradient(#191919,#080808); padding-bottom:18px; }
+.reviewing .booking-top { margin-bottom:8px; }
+.reviewing .admission-sheet { margin-top:0; }
+#guest-review { border:1px solid #e5e5e5; border-radius:10px; padding:12px 18px; margin-bottom:20px; font-weight:650; }
+#guest-review span { float:right; color:#666; }
+#selected-place { display:inline-block; padding:3px 12px; border:1px solid currentColor; border-radius:30px; color:#ff5659; font-weight:800; }
+.reviewing .imax-screen { border-top:1px solid #ffffff16; margin-top:14px; padding-top:28px; }
+.imax-plan i.chosen { background:#ff5255; box-shadow:0 0 0 1px #ff5255,0 0 6px #ff5255; }
+#checkout { padding:14px; margin:0; box-shadow:0 -8px 20px #0000000a; }
+#checkout button { width:100%; border:0; border-radius:10px; background:#ff5255; color:white; padding:15px; font-size:18px; font-weight:600; }
+#checkout button:enabled:hover { background:#e83b42; }
+#checkout button:disabled { opacity:.6; }
