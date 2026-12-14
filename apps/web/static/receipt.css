@@ -4,7 +4,7 @@
 }
 .receipt-nav { margin-bottom:18px; }
 .receipt-nav a { display:grid; place-items:center; width:32px; height:36px; }
-.receipt-nav a:hover { color:#ff9393; }
+.receipt-nav a:hover { color:#ffd4d4; }
 .receipt-nav svg { width:22px; fill:none; stroke:currentColor; stroke-width:2; stroke-linejoin:round; stroke-linecap:round; }
 .receipt-nav h1 { flex:1; margin:0; padding-right:84px; font-size:21px; text-align:center; }
 .receipt-card {
@@ -48,7 +48,7 @@
   width:100%; padding:14px; border-radius:28px; font-size:16px; font-weight:700;
   color:#ffabae; background:#fa4b5712; border:1px solid #ff78847a;
 }
-.receipt-cancel button:enabled:hover { background:#b72135; color:white; }
+.receipt-cancel button:enabled:hover { border-color:#ff7884ad; }
 .receipt-cancel button:disabled { opacity:.5; cursor:not-allowed; }
 .receipt-cancel p { text-align:center; }
 .receipt .receipt-home {

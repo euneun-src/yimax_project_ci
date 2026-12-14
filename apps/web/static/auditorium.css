@@ -22,7 +22,7 @@
 .time-strip strong { font-size:20px; }
 .time-strip small { display:block; font-size:12px; color:#707070; margin-top:4px; }
 .time-strip button[aria-pressed=true] { color:#ff5056; background:#ffe8e9; }
-.admission .seat-preview, .admission .seat-preview:enabled:hover {
+.admission .seat-preview {
   display:block; width:100%; background:#121212; color:#fff; text-align:left; padding:16px 4%;
   border-radius:12px; border:0; font:inherit; box-shadow:none; transform:none;
 }
@@ -82,7 +82,7 @@
 .imax-plan i.chosen { background:#ff5255; box-shadow:0 0 0 1px #ff5255,0 0 6px #ff5255; }
 #checkout { padding:14px; margin:0; box-shadow:0 -8px 20px #0000000a; }
 #checkout button { width:100%; border:0; border-radius:10px; background:#ff5255; color:white; padding:15px; font-size:18px; font-weight:600; }
-#checkout button:enabled:hover { background:#e83b42; }
+#checkout button:enabled:hover { box-shadow:inset 0 0 0 1px #a42a3040; }
 #checkout button:disabled { opacity:.6; }
 
 #payment-review { width:min(390px,92vw); padding:24px; color:#201b1d; background:#fff; }

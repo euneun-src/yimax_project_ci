@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>{% block title %}영화 예매{% endblock %} · yimax</title>
-  <link rel="stylesheet" href="/static/style.css">
-  <link rel="stylesheet" href="/static/cinema.css?v=stage-750">
-  {% if request.endpoint == "mypage" %}<link rel="stylesheet" href="/static/mypage.css?v=cinema-pass-number">{% endif %}
-  {% if request.endpoint == "ticket" %}<link rel="stylesheet" href="/static/receipt.css?v=home">{% endif %}
-  {% if request.endpoint == "show" %}<link rel="stylesheet" href="/static/show.css?v=imax">{% endif %}
-  {% if request.endpoint in ["seats","reserve"] %}<link rel="stylesheet" href="/static/auditorium.css?v=payment-review">{% endif %}
+  <link rel="stylesheet" href="/static/style.css?v=soft-hover">
+  <link rel="stylesheet" href="/static/cinema.css?v=soft-hover">
+  {% if request.endpoint == "mypage" %}<link rel="stylesheet" href="/static/mypage.css?v=soft-hover">{% endif %}
+  {% if request.endpoint == "ticket" %}<link rel="stylesheet" href="/static/receipt.css?v=soft-hover">{% endif %}
+  {% if request.endpoint == "show" %}<link rel="stylesheet" href="/static/show.css?v=soft-hover">{% endif %}
+  {% if request.endpoint in ["seats","reserve"] %}<link rel="stylesheet" href="/static/auditorium.css?v=soft-hover">{% endif %}
 </head>
 <body>
 <header class="rail">

@@ -6,7 +6,6 @@ body { background: #fafaf8; color: #19202b; }
 .rail nav > * { border-radius: 8px; display: flex; align-items: center; gap: 14px; padding: 11px 16px; }
 .rail i { font: normal 23px/1 system-ui; width: 24px; text-align: center; }
 .rail [aria-current] { background: #fdece9; color: var(--accent); }
-.rail nav a:hover { background: #fff0ee; text-decoration: none; }
 .rail-end { margin: auto 16px 0; padding-top: 18px; border-top: 1px solid #44536b; font-size: 13px; color: #c2d1e6; }
 .rail-end b { letter-spacing: .13em; }
 .workspace { margin-left: 196px; }
@@ -58,7 +57,6 @@ body { background: #fff; color: #151515; }
 .rail nav { margin-top: 26px; }
 .rail nav > * { padding: 9px 4px; color: #171717; }
 .rail nav span[aria-disabled] { color: #767676; }
-.rail [aria-current], .rail nav a:hover { color: var(--accent); background: #fff0ee; }
 .rail-end { border-color: var(--line); color: #666; margin-inline: 6px; }
 :root { --stage-width: min(750px, 100vw - 460px); }
 .workspace { width: var(--stage-width); margin-inline: auto; transform: translateX(-8px); }
@@ -185,7 +183,7 @@ body {
 }
 .rail nav > * { color: #f5f0f1; }
 .rail nav span[aria-disabled] { color: #aaa0a3; }
-.rail nav [aria-current], .rail nav a:hover {
+.rail nav [aria-current] {
   background: #472025;
   color: #ffc5c1;
 }
@@ -244,10 +242,14 @@ button, .btn, .show-slot, .right-rail a {
   border-color: #ef857260;
 }
 .film-body .btn, .film-body button { border-radius: 999px; }
-button:enabled:hover, .btn:hover, .show-slot:hover, .right-rail a:hover {
-  border-color: #ffa99eaa;
-  filter: brightness(1.15);
-  text-decoration: none;
+@media (prefers-reduced-motion: no-preference) {
+  :where(a, button, .mast-icon, .pass-link) {
+    transition: border-color .18s ease, background-color .18s ease, color .18s ease, box-shadow .18s ease;
+  }
+}
+@media (hover: hover) {
+  .rail nav a:not([aria-current]):hover, .mast-icon:hover { background-color: #ffffff0c; }
+  .btn:hover, .show-slot:hover, .right-rail a:hover { border-color: #ffb3a580; }
 }
 :where(a, button, input):focus-visible { outline: 2px solid #ffaaa0; outline-offset: 3px; }
 button:disabled, .calendar button:disabled {
@@ -517,7 +519,7 @@ body::after {
   color: #f5f0f1;
   cursor: pointer;
 }
-.mast-icon:hover, .mast-notifications[open] .mast-icon { background: #ffffff1a; }
+.mast-notifications[open] .mast-icon { background: #ffffff1a; }
 .mast-icon svg {
   width: 21px;
   height: 21px;
