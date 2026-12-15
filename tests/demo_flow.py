@@ -1,4 +1,6 @@
-"""Run against the local demo. Reserves one available seat per run."""
+# 로컬용 수동 실행 기능테스트
+# 두 계정이 같은 좌석을 예매하면 한 명만 성공하고, 다른 계정은 409를 받으며, 당첨 티켓은 본인만 볼 수 있음
+
 import concurrent.futures
 import http.cookiejar
 import re
