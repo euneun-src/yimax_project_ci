@@ -1,15 +1,25 @@
 import json
 import os
 import secrets
-from datetime import timedelta
+from datetime import datetime, timedelta, timezone
 from functools import wraps
 
 import pymysql
 from flask import Flask, abort, flash, g, redirect, render_template, request, session, url_for
 from werkzeug.security import check_password_hash
 
+KST = timezone(timedelta(hours=9))
+DUNE_MOVIE_ID = 1
+
 app = Flask(__name__, static_folder=None)
 app.config["TICKET_PRICE"] = 20000
+opening = os.getenv("BOOKING_OPEN_AT", "").strip()
+if opening:
+    opening_time = datetime.fromisoformat(opening)
+    app.config["BOOKING_OPEN_AT"] = (opening_time.replace(tzinfo=KST)
+                                     if opening_time.tzinfo is None else opening_time.astimezone(KST))
+else:
+    app.config["BOOKING_OPEN_AT"] = None
 app.secret_key = os.getenv("SECRET_KEY")
 app.config["SHOW_DEMO_CREDENTIALS"] = os.getenv("SHOW_DEMO_CREDENTIALS") == "1"
 
@@ -65,7 +75,11 @@ def home():
     show_ids = {row["movie_id"]: row["show_id"] for row in rows(
         "SELECT movie_id, MIN(id) AS show_id FROM shows GROUP BY movie_id"
     )}
-    return render_template("home.html", chart=chart, show_ids=show_ids)
+    opening_time = app.config["BOOKING_OPEN_AT"]
+    seconds = (opening_time - datetime.now(KST)).total_seconds() if opening_time else 0
+    return render_template("home.html", chart=chart, show_ids=show_ids,
+                           dune_movie_id=DUNE_MOVIE_ID, opening_time=opening_time,
+                           opening_delay_ms=max(0, round(seconds * 1000)))
 
 
 @app.route("/login", methods=["GET", "POST"])
@@ -137,10 +151,18 @@ def show_info(sid):
     return screening
 
 
+def ensure_booking_open(screening):
+    opening_time = app.config["BOOKING_OPEN_AT"]
+    if (screening["movie_id"] == DUNE_MOVIE_ID and opening_time
+            and datetime.now(KST) < opening_time):
+        abort(403, description="아직 듄: 파트 3 예매가 시작되지 않았습니다.")
+
+
 @app.get("/shows/<int:sid>")
 @login_required
 def show(sid):
     screening = show_info(sid)
+    ensure_booking_open(screening)
     with app.open_resource("movie_chart.json") as snapshot:
         movies = json.load(snapshot)["movies"]
     selected = next((i for i, movie in enumerate(movies)
@@ -175,6 +197,7 @@ def auditorium(sid):
 
 def seat_page(sid, error=None):
     screening = show_info(sid)
+    ensure_booking_open(screening)
     seats = auditorium(sid)
     return render_template("seats.html", show=screening, seats=seats, error=error,
                            available=sum(not s["booked"] for s in seats),
@@ -190,7 +213,7 @@ def seats(sid):
 @app.post("/shows/<int:sid>/reservations")
 @login_required
 def reserve(sid):
-    show_info(sid)
+    ensure_booking_open(show_info(sid))
     seat = request.form.get("seat", type=int)
     if not seat or not rows("SELECT id FROM seats WHERE id=%s", (seat,)):
         abort(400)

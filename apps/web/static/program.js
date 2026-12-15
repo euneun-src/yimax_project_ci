@@ -40,3 +40,28 @@ arrows.forEach((arrow) => arrow.addEventListener("click", () => {
   updateChart();
 }));
 updateChart();
+
+document.querySelectorAll('[data-opening-delay]').forEach(countdown => {
+  const deadline = performance.now() + Number(countdown.dataset.openingDelay);
+  const output = countdown.querySelector('[data-countdown-output]');
+
+  function updateCountdown() {
+    const remaining = Math.max(0, Math.ceil((deadline - performance.now()) / 1000));
+    if (!remaining) {
+      countdown.querySelector('[data-opening-label]').textContent = '예매 오픈';
+      output.hidden = true;
+      countdown.querySelector('time').hidden = true;
+      document.querySelectorAll('[data-booking-locked]').forEach(button => { button.hidden = true; });
+      document.querySelectorAll('[data-booking-open]').forEach(link => { link.hidden = false; });
+      countdown.querySelector('[role="status"]').textContent = '듄: 파트 3 예매가 열렸습니다.';
+      return;
+    }
+    const hours = Math.floor(remaining / 3600);
+    const minutes = Math.floor(remaining / 60) % 60;
+    const seconds = remaining % 60;
+    output.textContent = [hours, minutes, seconds].map(value => String(value).padStart(2, '0')).join(':');
+    window.setTimeout(updateCountdown, 250);
+  }
+
+  updateCountdown();
+});

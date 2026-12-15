@@ -1,5 +1,20 @@
 {% extends 'base.html' %}
 {% block body %}
+{% set dune_show_id = show_ids.get(dune_movie_id) %}
+{% set locked = opening_delay_ms > 0 %}
+{% if dune_show_id and opening_time %}
+<section class="booking-countdown"{% if locked %} data-opening-delay="{{ opening_delay_ms }}"{% endif %} aria-label="듄: 파트 3 예매 안내">
+  <div class="booking-countdown-title">
+    <strong>듄: 파트 3</strong>
+    <span data-opening-label>{{ '예매 오픈까지' if locked else '예매 오픈' }}</span>
+  </div>
+  <strong data-countdown-output role="timer"{% if not locked %} hidden{% endif %}>—</strong>
+  <time datetime="{{ opening_time.isoformat() }}"{% if not locked %} hidden{% endif %}>{{ opening_time.strftime('%m.%d %H:%M') }} KST</time>
+  <button type="button" data-booking-locked disabled{% if not locked %} hidden{% endif %}>예매하러 가기</button>
+  <a class="btn" data-booking-open href="{{ url_for('show', sid=dune_show_id) }}"{% if locked %} hidden{% endif %}>예매하러 가기 ›</a>
+  <span class="voice-only" role="status"></span>
+</section>
+{% endif %}
 <section id="movies" class="program">
   <div class="program-title">
     <div class="program-categories" aria-label="콘텐츠 메뉴">
@@ -35,8 +50,12 @@
         {% set rating = rating_icons.get(movie.rating) %}
         <h2><span class="film-title">{{ movie.title }}</span>{% if movie.rating %} <span class="rating-icon rating-{{ rating[1] if rating else 'unknown' }}" role="img" aria-label="{{ movie.rating }}" title="{{ movie.rating }}">{{ rating[0] if rating else '?' }}</span>{% endif %}</h2>
         <p class="film-stats"><span>예매율 {{ '%.1f' | format(movie.rate | float) }}%</span><span aria-hidden="true">·</span><span>누적 {{ movie.audience or '-' }}</span></p>
-        {% if show_id %}<a class="btn" href="{{ url_for('show', sid=show_id) }}">예매하기 ↗</a>
-        {% else %}<button type="button" disabled>예매하기</button>{% endif %}
+        {% if show_id and movie.movie_id == dune_movie_id %}
+          {% if locked %}<button type="button" data-booking-locked disabled>예매하기</button>{% endif %}
+          <a class="btn" data-booking-open href="{{ url_for('show', sid=show_id) }}"{% if locked %} hidden{% endif %}>예매하기 ↗</a>
+        {% else %}
+          <button type="button" disabled>예매하기</button>
+        {% endif %}
       </div>
     </article>
     {% endfor %}
@@ -67,5 +86,5 @@
 </div>
 {% include "events.html" %}
 
-<script src="/static/program.js?v=search-preview"></script>
+<script src="/static/program.js?v=booking-banner"></script>
 {% endblock %}
