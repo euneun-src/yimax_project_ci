@@ -10,6 +10,7 @@ services:
       DB_USER: yimax
       DB_PASSWORD: ${DB_PASSWORD:-demo-local}
       DB_NAME: yimax
+      BOOKING_OPEN_AT: "${BOOKING_OPEN_AT:-}"
       SHOW_DEMO_CREDENTIALS: "1"
       SECRET_KEY: ${SECRET_KEY:-local-demo-session-key}
     depends_on:
